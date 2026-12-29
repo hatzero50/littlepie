@@ -1,0 +1,19 @@
+STUDIO7 BEGIN level=1 prio=22 drain=4
+STUDIO7 END level=1 prio=22 ms=20 attempted=1 failed=0 received=1 mean=20 max=20
+STUDIO7 BEGIN level=2 prio=22 drain=4
+STUDIO7 END level=2 prio=22 ms=20 attempted=4 failed=0 received=4 mean=20 max=20
+STUDIO7 BEGIN level=3 prio=22 drain=4
+STUDIO7 END level=3 prio=22 ms=20 attempted=12 failed=4 received=4 mean=20 max=20
+STUDIO7 BEGIN level=1 prio=22 drain=4
+STUDIO7 END level=1 prio=22 ms=30000 attempted=0 failed=0 received=0 mean=0 max=0
+STUDIO7 BEGIN level=3 prio=22 drain=4
+STUDIO7 END level=3 prio=22 ms=4000 attempted=1200 failed=400 received=800 mean=15 max=20
+STUDIO7 BEGIN level=4 prio=22 drain=8
+STUDIO7 END level=4 prio=22 ms=4000 attempted=1200 failed=400 received=800 mean=10 max=10
+STUDIO7 BEGIN level=5 prio=19 drain=4
+STUDIO7 END level=5 prio=19 ms=4000 attempted=1200 failed=400 received=800 mean=15 max=20
+STUDIO7 BEGIN level=6 prio=22 drain=4
+STUDIO7 END level=6 prio=22 ms=4000 attempted=1200 failed=0 received=1200 mean=10 max=10
+STUDIO7 BEGIN level=5 prio=19 drain=4
+STUDIO7 END level=5 prio=19 ms=30000 attempted=0 failed=0 received=0 mean=0 max=0
+PASS three levels, overflow, stale generation, timeout across rollover, activity

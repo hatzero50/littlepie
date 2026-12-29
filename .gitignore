@@ -1,0 +1,7 @@
+*.exe
+*.o
+*.bin
+*.raw
+__pycache__/
+.vscode/
+.idea/

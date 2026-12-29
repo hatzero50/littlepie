@@ -1,0 +1,28 @@
+ready to OS start
+sdk ver:Hi3861V100R001C00SPC025 2020-09-03 18:10:00
+formatting spiffs...
+FileSystem mount ok.
+wifi init success!
+STUDIO7 task stress rc=0x00000000
+STUDIO7 task gui rc=0x00000000
+STUDIO7 task key_f1 rc=0x00000000
+STUDIO7 task key_f2 rc=0x00000000
+
+00 00:00:00 0 68 D 0/HIVIEW: hilog init success.
+00 00:00:00 0 68 D 0/HIVIEW: log limit init success.
+00 00:00:00 0 68 I 1/SAMGR: Bootstrap core services(count:3).
+00 00:00:00 0 68 I 1/SAMGR: Init service:0x4cd3bc TaskPool:0x104a54
+00 00:00:00 0 68 I 1/SAMGR: Init service:0x4cd3e0 TaskPool:0x1050c4
+00 00:00:00 0 68 I 1/SAMGR: Init service:0x4cd4f0 TaskPool:0x105284
+00 00:00:00 0 244 I 1/SAMGR: Init service 0x4cd3e0 <time: 0ms> success!
+00 00:00:00 0 144 I 1/SAMGR: Init service 0x4cd3bc <time: 0ms> success!
+00 00:00:00 0 88 D 0/HIVIEW: hiview init success.
+00 00:00:00 0 88 I 1/SAMGR: Init service 0x4cd4f0 <time: 0ms> success!
+00 00:00:00 0 88 I 1/SAMGR: Initialized all core system services!
+00 00:00:00 0 144 I 1/SAMGR: Bootstrap system and application services(count:0).
+00 00:00:00 0 144 I 1/SAMGR: Initialized all system and application services!
+00 00:00:00 0 144 I 1/SAMGR: Bootstrap dynamic registered services(count:0).
+BearPi STUDIO7 LVGL 8.3.11 start
+OLED probe 0x3c result 0x00000000
+STUDIO7 LVGL first frame errors=0
+STUDIO7 keypad ready

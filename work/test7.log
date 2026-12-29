@@ -1,0 +1,201 @@
+STUDIO7 LVGL first frame errors=0
+STUDIO7 keypad ready
+STUDIO7 BENCH run=2 profile=0 round=1 mode=0 frames=12 us=1287360 bytes=12288 valid=1 wire=14304 dp=0
+STUDIO7 BENCH run=2 profile=0 round=1 mode=1 frames=12 us=35640 bytes=228 valid=1 wire=396 dp=0
+STUDIO7 BENCH run=2 profile=0 round=1 mode=2 frames=12 us=35640 bytes=228 valid=1 wire=396 dp=0
+STUDIO7 BENCH run=2 profile=0 round=1 mode=3 frames=12 us=35640 bytes=228 valid=1 wire=396 dp=0
+STUDIO7 BENCH run=2 profile=0 round=2 mode=1 frames=12 us=35640 bytes=228 valid=1 wire=396 dp=0
+STUDIO7 BENCH run=2 profile=0 round=2 mode=2 frames=12 us=35640 bytes=228 valid=1 wire=396 dp=0
+STUDIO7 BENCH run=2 profile=0 round=2 mode=3 frames=12 us=35640 bytes=228 valid=1 wire=396 dp=0
+STUDIO7 BENCH run=2 profile=0 round=2 mode=0 frames=12 us=1287360 bytes=12288 valid=1 wire=14304 dp=0
+STUDIO7 BENCH run=2 profile=0 round=3 mode=2 frames=12 us=35640 bytes=228 valid=1 wire=396 dp=0
+STUDIO7 BENCH run=2 profile=0 round=3 mode=3 frames=12 us=35640 bytes=228 valid=1 wire=396 dp=0
+STUDIO7 BENCH run=2 profile=0 round=3 mode=0 frames=12 us=1287360 bytes=12288 valid=1 wire=14304 dp=0
+STUDIO7 BENCH run=2 profile=0 round=3 mode=1 frames=12 us=35640 bytes=228 valid=1 wire=396 dp=0
+STUDIO7 BENCH run=2 profile=0 round=4 mode=3 frames=12 us=35640 bytes=228 valid=1 wire=396 dp=0
+STUDIO7 BENCH run=2 profile=0 round=4 mode=0 frames=12 us=1287360 bytes=12288 valid=1 wire=14304 dp=0
+STUDIO7 BENCH run=2 profile=0 round=4 mode=1 frames=12 us=35640 bytes=228 valid=1 wire=396 dp=0
+STUDIO7 BENCH run=2 profile=0 round=4 mode=2 frames=12 us=35640 bytes=228 valid=1 wire=396 dp=0
+STUDIO7 BENCH run=3 profile=1 round=1 mode=0 frames=12 us=1287360 bytes=12288 valid=1 wire=14304 dp=0
+STUDIO7 BENCH run=3 profile=1 round=1 mode=1 frames=12 us=152280 bytes=1440 valid=1 wire=1692 dp=0
+STUDIO7 BENCH run=3 profile=1 round=1 mode=2 frames=12 us=32400 bytes=192 valid=1 wire=360 dp=1632
+STUDIO7 BENCH run=3 profile=1 round=1 mode=3 frames=12 us=32400 bytes=192 valid=1 wire=360 dp=24
+STUDIO7 BENCH run=3 profile=1 round=2 mode=1 frames=12 us=152280 bytes=1440 valid=1 wire=1692 dp=0
+STUDIO7 BENCH run=3 profile=1 round=2 mode=2 frames=12 us=32400 bytes=192 valid=1 wire=360 dp=1632
+STUDIO7 BENCH run=3 profile=1 round=2 mode=3 frames=12 us=32400 bytes=192 valid=1 wire=360 dp=24
+STUDIO7 BENCH run=3 profile=1 round=2 mode=0 frames=12 us=1287360 bytes=12288 valid=1 wire=14304 dp=0
+STUDIO7 BENCH run=3 profile=1 round=3 mode=2 frames=12 us=32400 bytes=192 valid=1 wire=360 dp=1632
+STUDIO7 BENCH run=3 profile=1 round=3 mode=3 frames=12 us=32400 bytes=192 valid=1 wire=360 dp=24
+STUDIO7 BENCH run=3 profile=1 round=3 mode=0 frames=12 us=1287360 bytes=12288 valid=1 wire=14304 dp=0
+STUDIO7 BENCH run=3 profile=1 round=3 mode=1 frames=12 us=152280 bytes=1440 valid=1 wire=1692 dp=0
+STUDIO7 BENCH run=3 profile=1 round=4 mode=3 frames=12 us=32400 bytes=192 valid=1 wire=360 dp=24
+STUDIO7 BENCH run=3 profile=1 round=4 mode=0 frames=12 us=1287360 bytes=12288 valid=1 wire=14304 dp=0
+STUDIO7 BENCH run=3 profile=1 round=4 mode=1 frames=12 us=152280 bytes=1440 valid=1 wire=1692 dp=0
+STUDIO7 BENCH run=3 profile=1 round=4 mode=2 frames=12 us=32400 bytes=192 valid=1 wire=360 dp=1632
+STUDIO7 BENCH run=4 profile=2 round=1 mode=0 frames=12 us=1287360 bytes=12288 valid=1 wire=14304 dp=0
+STUDIO7 BENCH run=4 profile=2 round=1 mode=1 frames=12 us=484110 bytes=4523 valid=1 wire=5379 dp=0
+STUDIO7 BENCH run=4 profile=2 round=1 mode=2 frames=12 us=287550 bytes=2207 valid=1 wire=3195 dp=62976
+STUDIO7 BENCH run=4 profile=2 round=1 mode=3 frames=12 us=287550 bytes=2207 valid=1 wire=3195 dp=374
+STUDIO7 BENCH run=4 profile=2 round=2 mode=1 frames=12 us=484110 bytes=4523 valid=1 wire=5379 dp=0
+STUDIO7 BENCH run=4 profile=2 round=2 mode=2 frames=12 us=287550 bytes=2207 valid=1 wire=3195 dp=62976
+STUDIO7 BENCH run=4 profile=2 round=2 mode=3 frames=12 us=287550 bytes=2207 valid=1 wire=3195 dp=374
+STUDIO7 BENCH run=4 profile=2 round=2 mode=0 frames=12 us=1287360 bytes=12288 valid=1 wire=14304 dp=0
+STUDIO7 BENCH run=4 profile=2 round=3 mode=2 frames=12 us=287550 bytes=2207 valid=1 wire=3195 dp=62976
+STUDIO7 BENCH run=4 profile=2 round=3 mode=3 frames=12 us=287550 bytes=2207 valid=1 wire=3195 dp=374
+STUDIO7 BENCH run=4 profile=2 round=3 mode=0 frames=12 us=1287360 bytes=12288 valid=1 wire=14304 dp=0
+STUDIO7 BENCH run=4 profile=2 round=3 mode=1 frames=12 us=484110 bytes=4523 valid=1 wire=5379 dp=0
+STUDIO7 BENCH run=4 profile=2 round=4 mode=3 frames=12 us=287550 bytes=2207 valid=1 wire=3195 dp=374
+STUDIO7 BENCH run=4 profile=2 round=4 mode=0 frames=12 us=1287360 bytes=12288 valid=1 wire=14304 dp=0
+STUDIO7 BENCH run=4 profile=2 round=4 mode=1 frames=12 us=484110 bytes=4523 valid=1 wire=5379 dp=0
+STUDIO7 BENCH run=4 profile=2 round=4 mode=2 frames=12 us=287550 bytes=2207 valid=1 wire=3195 dp=62976
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=45 errors=0 resets=0
+STUDIO7 retry page=0
+STUDIO7 BENCH aborted display error
+STUDIO7 recovered resets=0 errors=1
+STUDIO7 recovered resets=0 errors=2
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=47 max_ms=94 fps=0 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=2 received=50 failed=12 mean_ms=47 max_ms=94 fps=0 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=3 received=50 failed=12 mean_ms=47 max_ms=94 fps=0 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=4 received=50 failed=12 mean_ms=47 max_ms=94 fps=0 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=5 received=50 failed=12 mean_ms=47 max_ms=94 fps=0 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=71 errors=2 resets=0
+STUDIO7 LAB level=6 received=50 failed=12 mean_ms=159 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=71 errors=2 resets=0
+STUDIO7 LAB level=6 received=50 failed=12 mean_ms=171 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=71 errors=2 resets=0
+STUDIO7 LAB level=6 received=50 failed=12 mean_ms=183 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=71 errors=2 resets=0
+STUDIO7 LAB level=6 received=50 failed=12 mean_ms=195 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=71 errors=2 resets=0
+STUDIO7 LAB level=6 received=50 failed=12 mean_ms=7 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=71 errors=2 resets=0
+STUDIO7 LAB level=6 received=50 failed=12 mean_ms=19 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=71 errors=2 resets=0
+STUDIO7 LAB level=6 received=50 failed=12 mean_ms=31 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 MEM pool=16384 peak=3673 free=7792 largest=7760 frag=1 keys=71 errors=2 resets=0
+STUDIO7 LAB level=6 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=6 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+STUDIO7 LAB level=1 received=50 failed=12 mean_ms=43 max_ms=94 fps=4 lv_mem_pct=53 gui_wall_pct=38
+PIG PASS
+STUDIO7 recovered resets=1 errors=5
+HOST peak=3673 largest=7760 routed=1264
+108/108 full frame comparisons passed
+STUDIO7 PASS

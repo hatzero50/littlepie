@@ -1,0 +1,3 @@
+adaptive candidates=522728
+baseline candidates=2490325
+PASS masks=65536 partitions=21523361 cost_mismatch=0 frame_mismatch=0
