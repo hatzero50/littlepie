@@ -17,10 +17,10 @@ static void mark(unsigned p,unsigned x)
 {
     dirty[p][x>>3]|=1u<<(x&7);
 }
-/* 5 bytes for address + positioning. Each 16-byte packet adds address and control. */
+/* 5 bytes for address + positioning. Each data packet adds address and control. */
 static unsigned cost(unsigned len)
 {
-    return 5+len+2*((len+15)/16);
+    return 5+len+2*((len+STUDIO_PACKET-1)/STUDIO_PACKET);
 }
 static unsigned transitions,wire,fail_streak,retry_at,restores;
 static unsigned fault_once,failed_at,recovery_failures;
@@ -29,7 +29,7 @@ static void send_span(unsigned p,unsigned l,unsigned r)
     if(fault_once || panel_write(p,l,r,frame[p])){
         fault_once=0;
         for(unsigned x=l;x<=r;x++)mark(p,x);
-        if(errors++%20==0)printf("STUDIO8 retry page=%u\n",p);
+        if(errors++%20==0)printf("STUDIO81 retry page=%u\n",p);
     }else {
         bytes_sent+=r-l+1;
         wire+=cost(r-l+1);
@@ -49,7 +49,7 @@ static void commit(void)
         unsigned rc=panel_recover();
         if(rc){
             recovery_failures++;
-            printf("STUDIO8 I2C stage=init rc=0x%08lx failures=%u\n",(unsigned long)rc,recovery_failures);
+            printf("STUDIO81 I2C stage=init rc=0x%08lx failures=%u\n",(unsigned long)rc,recovery_failures);
             return;
         }
         memset(dirty,255,sizeof dirty);
@@ -87,7 +87,7 @@ static void commit(void)
         if(fail_streak<3)fail_streak++;
         retry_at=lv_tick_get()+(fail_streak>=3?1000:fail_streak==2?200:100);
     }else{
-        if(fail_streak)printf("STUDIO8 recovered resets=%u errors=%u elapsed_ms=%u\n",restores,errors,(unsigned)(lv_tick_get()-failed_at));
+        if(fail_streak)printf("STUDIO81 recovered resets=%u errors=%u elapsed_ms=%u\n",restores,errors,(unsigned)(lv_tick_get()-failed_at));
         fail_streak=0;
     }
 }
@@ -227,7 +227,7 @@ static void pressure(void)
 {
     Lab s=lab_read();
     /* Heavy baseline, larger drain, higher producer priority, paced bursts. */
-    static const char *const labels[]={"停止","轻载","中载","重载","队8","优19","3-4","自动"};
+    static const char *const labels[]={"停止","轻载","中载","重载","队8","优19","3-4","自动","B-F","B-A"};
     lv_label_set_text(badge,labels[s.level]);
     if(!s.available){lv_label_set_text(b,"任务未启动");return;}
     if(!s.level){lv_label_set_text(b,"短按启动");return;}
@@ -248,7 +248,7 @@ static void trends(void)
 static void log_lab(void)
 {
     Lab s=lab_read();
-    printf("STUDIO8 LAB level=%u received=%u failed=%u mean_ms=%u max_ms=%u fps=%u lv_mem_pct=%u gui_wall_pct=%u\n",
+    printf("STUDIO81 LAB level=%u received=%u failed=%u mean_ms=%u max_ms=%u fps=%u lv_mem_pct=%u gui_wall_pct=%u\n",
         s.level,s.count,s.failed,s.mean,s.maximum,metric[0],metric[1],metric[2]);
 }
 
@@ -367,7 +367,7 @@ static void bench_step(void)
     unsigned ok=errors==start_errors && frames-start_count==12 && total_us>0;
     elapsed[m][round_no]=total_us;load_bytes[m][round_no]=bytes_sent-start_bytes;
     good[m]&=ok;
-    printf("STUDIO8 BENCH run=%u profile=%u round=%u mode=%u frames=%u us=%u bytes=%u valid=%u wire=%u dp=%u\n",
+    printf("STUDIO81 BENCH run=%u profile=%u round=%u mode=%u frames=%u us=%u bytes=%u valid=%u wire=%u dp=%u\n",
         run_id,profile,round_no+1,m,frames-start_count,total_us,bytes_sent-start_bytes,ok,wire,transitions);
     step=0;
     if(++trial<4)return;
@@ -375,30 +375,31 @@ static void bench_step(void)
     running=0;rotation=0;view=3;window=0;last_frames=frames;fps=0;
     render();lv_refr_now(display);
 }
-/* 3 independent passes, each with 3 benchmarks and 7 mailbox levels.
+/* 3 independent passes, each with 3 benchmarks and 9 mailbox levels.
    Keep all transitions on the GUI task. Never sleep inside a key callback. */
-enum { IDLE, BENCHMARK, LOAD, RETRY_TEST };
+enum { IDLE, BENCHMARK, LOAD, RETRY_TEST, SOAK };
 static unsigned suite,pass_no,stage_start,expected_errors,interactive;
+static unsigned minute,starting_frames,last_probe;
 static void snapshot(void)
 {
     lv_mem_monitor_t m;
     lv_mem_monitor(&m);
-    printf("STUDIO8 SNAP pass=%u pool=%u free=%u largest=%u frag=%u errors=%u resets=%u\n",
+    printf("STUDIO81 SNAP pass=%u pool=%u free=%u largest=%u frag=%u errors=%u resets=%u\n",
         pass_no,(unsigned)m.total_size,(unsigned)m.free_size,(unsigned)m.free_biggest_size,
         (unsigned)m.frag_pct,errors,restores);
     for(unsigned i=0;i<4;i++){
         TaskView t;
         if(task_view(i,&t)){
-            printf("STUDIO8 STACK id=%u used=%u peak=%u size=%u overflow=%u\n",
+            printf("STUDIO81 STACK id=%u used=%u peak=%u size=%u overflow=%u\n",
                 i,t.used,t.peak,t.size,t.overflow);
-        }else printf("STUDIO8 STACK id=%u unavailable\n",i);
+        }else printf("STUDIO81 STACK id=%u unavailable\n",i);
     }
 }
 static void finish_suite(const char *status)
 {
     suite=IDLE;running=automatic=fault_once=0;mode=ADAPT;
     enter(MENU);
-    printf("STUDIO8 SUITE %s pass=%u\n",status,pass_no);
+    printf("STUDIO81 SUITE %s pass=%u\n",status,pass_no);
 }
 static void next_load(unsigned n)
 {
@@ -407,6 +408,22 @@ static void next_load(unsigned n)
     stage_start=up;rotation=0;
     memset(lagchart,0,sizeof lagchart);
     render();
+}
+/* Always sample on WAVE after the same 60 s workload. */
+static int health(void)
+{
+    lv_mem_monitor_t m;
+    lv_mem_monitor(&m);
+    unsigned ok=lv_mem_test()==LV_RES_OK && !queue_failures();
+    printf("STUDIO81 SOAK minute=%u ms=%u frames=%u free=%u largest=%u frag=%u ok=%u errors=%u hz=%u\n",
+        minute,up-stage_start,frames-starting_frames,(unsigned)m.free_size,
+        (unsigned)m.free_biggest_size,(unsigned)m.frag_pct,ok,errors,panel_rate());
+    for(unsigned i=0;i<4;i++){
+        TaskView t;
+        if(!task_view(i,&t) || t.overflow || !t.peak || t.peak>=t.size)return 0;
+        printf("STUDIO81 WATER id=%u peak=%u size=%u overflow=%u\n",i,t.peak,t.size,t.overflow);
+    }
+    return ok && (minute==0 || frames!=last_probe);
 }
 static void advance_suite(void)
 {
@@ -417,19 +434,36 @@ static void advance_suite(void)
     }else if(suite==LOAD && up-stage_start>=12000){
         unsigned n=lab_read().level;
         if(!n){finish_suite("timeout");return;}
-        if(n<7){next_load(n+1);return;}
+        if(n<9){next_load(n+1);return;}
         load_set(0);snapshot();
         if(pass_no<3){
             pass_no++;suite=BENCHMARK;enter(PROGRESS);
         }else{
             /* Fail exactly one software write, never disconnect the bus. */
             suite=RETRY_TEST;stage_start=up;
-            printf("STUDIO8 INJECT once\n");
+            printf("STUDIO81 INJECT once\n");
             fault_once=1;mark(0,0);commit();
         }
     }else if(suite==RETRY_TEST){
-        if(!fail_streak)finish_suite(errors==expected_errors+1?"complete":"invalid");
-        else if(up-stage_start>=5000)finish_suite("timeout");
+        if(!fail_streak){
+            if(errors!=expected_errors+1){finish_suite("invalid");return;}
+            expected_errors=errors;
+            suite=SOAK;minute=0;
+            enter(WAVE);lv_refr_now(lv_disp_get_default());
+            stage_start=up;starting_frames=last_probe=frames;
+            if(!health())finish_suite("health_error");
+        }else if(up-stage_start>=5000)finish_suite("timeout");
+    }else if(suite==SOAK){
+        unsigned elapsed_ms=up-stage_start;
+        static const unsigned cycle[]={WAVE,TASKS,QUEUE,TRACE,PIG,WAVE};
+        unsigned dest=cycle[(elapsed_ms/10000U)%6U];
+        if(page!=dest)enter(dest);
+        if(elapsed_ms>=(minute+1)*60000U){
+            minute++;
+            if(!health()){finish_suite("health_error");return;}
+            last_probe=frames;
+            if(minute==30)finish_suite("complete");
+        }
     }
 }
 static void dispatch(Event e,uint32_t lag)
@@ -444,7 +478,7 @@ static void dispatch(Event e,uint32_t lag)
     interactive=1;
     if(suite){finish_suite("cancel");return;}
     if(page==MENU && cursor==TOUR && e.kind==F1_LONG && !fail_streak){
-        printf("STUDIO8 SUITE start\n");
+        printf("STUDIO81 SUITE start hz=%u packet=%u\n",panel_rate(),STUDIO_PACKET);
         pass_no=1;expected_errors=errors;suite=BENCHMARK;
         snapshot();enter(PROGRESS);return;
     }
@@ -472,7 +506,7 @@ static void dispatch(Event e,uint32_t lag)
     else if(page==PRESSURE){
         Lab s=lab_read();
         if(s.level)log_lab();
-        load_set((s.level+1)%8);rotation=0;
+        load_set((s.level+1)%10);rotation=0;
         memset(lagchart,0,sizeof lagchart);render();
     }
     else if(page==TRACE || page==SYSTEM || page==ENVIRONMENT)enter(MENU);
@@ -512,7 +546,7 @@ static void init_keys(void)
     keypad.type=LV_INDEV_TYPE_KEYPAD;keypad.read_cb=read_key;
     lv_indev_t *dev=lv_indev_drv_register(&keypad);
     if(dev)focus=lv_group_create();
-    if(!focus){printf("STUDIO8 keypad fallback\n");return;}
+    if(!focus){printf("STUDIO81 keypad fallback\n");return;}
     lv_obj_t *targets[]={icons[0],icons[1],icons[2],title,pig_layer};
     for(unsigned i=0;i<5;i++){
         lv_group_add_obj(focus,targets[i]);
@@ -520,7 +554,7 @@ static void init_keys(void)
     }
     lv_indev_set_group(dev,focus);
     sync_focus();
-    printf("STUDIO8 keypad ready\n");
+    printf("STUDIO81 keypad ready\n");
 }
 void ui_receive(Event e,uint32_t lag)
 {
@@ -541,7 +575,7 @@ void ui_init(void)
     driver.hor_res=WIDTH;driver.ver_res=HEIGHT;
     driver.draw_buf=&buffer;driver.flush_cb=flush;
     lv_disp_t *display=lv_disp_drv_register(&driver);
-    if(!display){printf("STUDIO8 display failed\n");return;}
+    if(!display){printf("STUDIO81 display failed\n");return;}
     lv_obj_t *scr=lv_scr_act();
     lv_obj_clear_flag(scr,LV_OBJ_FLAG_SCROLLABLE);
     lv_obj_set_style_bg_color(scr,lv_color_black(),0);
@@ -568,7 +602,7 @@ void ui_init(void)
     lv_obj_set_style_bg_opa(bar,LV_OPA_COVER,LV_PART_INDICATOR);
     lv_obj_set_style_bg_color(bar,lv_color_white(),LV_PART_INDICATOR);
     lv_refr_now(display);
-    printf("STUDIO8 LVGL first frame errors=%u\n",errors);
+    printf("STUDIO81 LVGL first frame errors=%u\n",errors);
     for(unsigned i=0;i<2;i++){
         dots[i]=lv_obj_create(scr);
         lv_obj_remove_style_all(dots[i]);
@@ -614,7 +648,7 @@ void ui_step(unsigned elapsed_ms)
         commit(); /* Retry even if LVGL has no new invalidated rectangles. */
         if(running){
             running=0;mode=ADAPT;enter(MENU);
-            printf("STUDIO8 BENCH aborted display error\n");
+            printf("STUDIO81 BENCH aborted display error\n");
         }
     }
     if(running){interactive=0;bench_step();return;}
@@ -630,7 +664,7 @@ void ui_step(unsigned elapsed_ms)
     }
     if(update){
         lv_mem_monitor_t mem;lv_mem_monitor(&mem);
-        if(page==SYSTEM || page==TREND || page==PRESSURE)printf("STUDIO8 MEM pool=%u peak=%u free=%u largest=%u frag=%u keys=%u errors=%u resets=%u\n",
+        if(page==SYSTEM || page==TREND || page==PRESSURE)printf("STUDIO81 MEM pool=%u peak=%u free=%u largest=%u frag=%u keys=%u errors=%u resets=%u\n",
             (unsigned)mem.total_size,(unsigned)mem.max_used,(unsigned)mem.free_size,
             (unsigned)mem.free_biggest_size,(unsigned)mem.frag_pct,routed,errors,restores);
         metric[0]=fps;metric[1]=mem.used_pct;metric[2]=lab_read().wall;

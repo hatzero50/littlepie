@@ -2,7 +2,7 @@
 #define LV_CONF_H
 #define LV_COLOR_DEPTH 8
 #ifndef STUDIO_POOL_KB
-#define STUDIO_POOL_KB 16U
+#define STUDIO_POOL_KB 12U
 #endif
 #define LV_MEM_SIZE (STUDIO_POOL_KB * 1024U)
 #define LV_DISP_DEF_REFR_PERIOD 30

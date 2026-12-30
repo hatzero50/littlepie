@@ -9,3 +9,4 @@ __pycache__/
 *.host
 BearPiOut/eight-*/
 eight-local.sh
+eight81-local.sh

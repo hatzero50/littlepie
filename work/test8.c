@@ -2,6 +2,7 @@
 #include <assert.h>
 static unsigned char panel[8][128],ref[3][12][8][128];
 static unsigned missing;
+unsigned panel_rate(void){return STUDIO_RATE;}
 unsigned panel_recover(void){return missing;}
 static unsigned us,fail,offline;
 uint32_t clock_us(void){return us;}
@@ -116,9 +117,10 @@ int main(void){
     press(F1_LONG);assert(page==MENU);
     cursor=TOUR;press(F1_LONG);assert(suite==BENCHMARK);
     press(NEXT_PAGE);assert(!suite && !running && page==MENU);
+    unsigned prior_errors=errors;
     press(F1_LONG);
-    for(unsigned j=0;j<40000 && suite;j++)ui_step(10);
-    assert(!suite && pass_no==3 && page==MENU && !fail_streak && errors==expected_errors+1);
+    for(unsigned j=0;j<240000 && suite;j++)ui_step(10);
+    assert(!suite && minute==30 && pass_no==3 && page==MENU && !fail_streak && errors==expected_errors && errors==prior_errors+1);
     assert(lv_mem_test()==LV_RES_OK);
     ui_step(10);assert(ui_wait_ms()==100);
     open_item(WAVE);press(NEXT_PAGE);
@@ -132,5 +134,5 @@ int main(void){
     lv_mem_monitor_t mm;lv_mem_monitor(&mm);
     printf("HOST peak=%u largest=%u routed=%u\n",(unsigned)mm.max_used,(unsigned)mm.free_biggest_size,routed);
     puts("108/108 full frame comparisons passed");
-    puts("STUDIO8 PASS");return 0;
+    puts("STUDIO81 PASS");return 0;
 }

@@ -2,6 +2,7 @@
 #include "../studio8_oled/ui.c"
 #include <assert.h>
 #include <limits.h>
+unsigned panel_rate(void){return STUDIO_RATE;}
 unsigned panel_recover(void){return 0;}
 static Lab sim={1,0,50,12,47,94,38};
 Lab lab_read(void){return sim;}
@@ -16,14 +17,14 @@ unsigned panel_write(unsigned p,unsigned l,unsigned r,const unsigned char *src){
     assert(!p && l<=r && r<128);
     memcpy(actual+l,src+l,r-l+1);
     measured+=5;
-    while(l<=r){unsigned chunk=r-l+1;if(chunk>16)chunk=16;measured+=2+chunk;l+=chunk;}
+    while(l<=r){unsigned chunk=r-l+1;if(chunk>STUDIO_PACKET)chunk=STUDIO_PACKET;measured+=2+chunk;l+=chunk;}
     return 0;
 }
 static void enumerate(unsigned i,unsigned sum){
     if(i==count){leaves++;if(sum<best)best=sum;return;}
     for(unsigned j=i;j<count;j++){
         unsigned len=colset[j]-colset[i]+1;
-        enumerate(j+1,sum+5+len+2*(1+(len-1)/16));
+        enumerate(j+1,sum+5+len+2*(1+(len-1)/STUDIO_PACKET));
     }
 }
 int main(void){

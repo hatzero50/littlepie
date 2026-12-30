@@ -60,10 +60,20 @@ int main(void){
         assert(attempts==12 && delivered+rejected==12);
         assert(k==6 ? rejected==4 : (holds==1 && !rejected));
     }
+    for(unsigned k=8;k<=9;k++){
+        load_set(k);
+        for(unsigned j=0;j<250;j++){
+            load_task(NULL);
+            now+=10;service();now+=10;service();
+        }
+        assert(blocked>0 && attempts==3000);
+        if(k==8)assert(rejected>0 && !holds);
+        else assert(holds && !rejected);
+    }
     load_set(7);paused=1;load_task(NULL);
     assert(holds==4 && rejected==4 && attempts==12);
     paused=0;service();service();assert(delivered==8);
     load_set(5);assert(pr==19);now+=30000;service();assert(pr==22 && !level);
-    puts("PASS seven levels, delayed consumer, bounded waits, rollover, stale probes, priority restore");
+    puts("PASS nine levels, delayed consumer, bounded waits, rollover, stale probes, priority restore");
 }
 

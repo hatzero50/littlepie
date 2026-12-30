@@ -43,7 +43,7 @@ int task_view(unsigned index,TaskView *out)
 static void post(Event e)
 {
     Message msg={e,hi_get_milli_seconds()};
-    if (hi_msg_queue_send(queue,&msg,0,sizeof msg)) {hi_task_lock();failed++;hi_task_unlock();printf("STUDIO8 queue full\n");}
+    if (hi_msg_queue_send(queue,&msg,0,sizeof msg)) {hi_task_lock();failed++;hi_task_unlock();printf("STUDIO81 queue full\n");}
 }
 
 /* GPIO11 is exclusively F1 in this build. Never drive the DHT11 bus. */
@@ -53,7 +53,7 @@ static hi_void *f1_task(hi_void *arg)
     if(hi_io_set_func(HI_IO_NAME_GPIO_11,HI_IO_FUNC_GPIO_11_GPIO) ||
        hi_gpio_set_dir(HI_GPIO_IDX_11,HI_GPIO_DIR_IN) ||
        hi_io_set_pull(HI_IO_NAME_GPIO_11,HI_IO_PULL_UP)){
-        printf("STUDIO8 F1 unavailable\n");
+        printf("STUDIO81 F1 unavailable\n");
         return NULL;
     }
     publish(2,1);
@@ -81,7 +81,7 @@ static hi_void *key_task(hi_void *arg)
     if (hi_io_set_func(HI_IO_NAME_GPIO_12,HI_IO_FUNC_GPIO_12_GPIO) ||
         hi_gpio_set_dir(HI_GPIO_IDX_12,HI_GPIO_DIR_IN) ||
         hi_io_set_pull(HI_IO_NAME_GPIO_12,HI_IO_PULL_UP)) {
-        printf("STUDIO8 F2 unavailable\n");return NULL;
+        printf("STUDIO81 F2 unavailable\n");return NULL;
     }
     publish(1,1);
     unsigned pressed=0,released=0;
@@ -104,7 +104,7 @@ static hi_void *key_task(hi_void *arg)
 static hi_void *display_task(hi_void *arg)
 {
     (void)arg;
-    printf("BearPi STUDIO8 LVGL 8.3.11 start\n");
+    printf("BearPi STUDIO81 LVGL 8.3.11 start\n");
     while (panel_init()) hi_sleep(1500);
     publish(0,1);ui_init();
     hi_u32 last=hi_get_milli_seconds(),base=last,spent=0;
@@ -139,20 +139,20 @@ static hi_u32 start(hi_char *name,unsigned prio,unsigned stack,hi_void *(*fn)(hi
     hi_task_attr attr={0};
     attr.task_name=name; attr.task_prio=prio; attr.stack_size=stack;
     hi_u32 rc=hi_task_create(&id,&attr,fn,NULL);
-    printf("STUDIO8 task %s rc=0x%08lx\n",name,(unsigned long)rc);
+    printf("STUDIO81 task %s rc=0x%08lx\n",name,(unsigned long)rc);
     return rc;
 }
 
 static void StartEnvironment(void)
 {
     hi_u32 rc=hi_gpio_init();
-    if (rc && rc!=HI_ERR_GPIO_REPEAT_INIT) {printf("STUDIO8 GPIO failed\n");return;}
-    if (hi_msg_queue_create(&queue,8,sizeof(Message))) {printf("STUDIO8 queue failed\n");return;}
+    if (rc && rc!=HI_ERR_GPIO_REPEAT_INIT) {printf("STUDIO81 GPIO failed\n");return;}
+    if (hi_msg_queue_create(&queue,8,sizeof(Message))) {printf("STUDIO81 queue failed\n");return;}
     if(!hi_msg_queue_create(&mailbox,8,sizeof(Probe)))
-        available=!start("stress",22,3072,load_task);
-    if (start("gui",20,10240,display_task)) return;
-    start("key_f1",18,3072,f1_task);
-    start("key_f2",21,3072,key_task);
+        available=!start("stress",22,2048,load_task);
+    if (start("gui",20,6144,display_task)) return;
+    start("key_f1",18,2048,f1_task);
+    start("key_f2",21,2048,key_task);
 }
 SYS_RUN(StartEnvironment);
 
