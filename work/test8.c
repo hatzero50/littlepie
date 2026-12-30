@@ -1,4 +1,4 @@
-#include "../studio7_oled/ui.c"
+#include "../studio8_oled/ui.c"
 #include <assert.h>
 static unsigned char panel[8][128],ref[3][12][8][128];
 static unsigned missing;
@@ -109,14 +109,28 @@ int main(void){
     press(F1_TAP);FILE *out=fopen("work/v7hat.raw","wb");assert(out);for(int i=0;i<80;i++){if(i==41)press(F1_TAP);if(i==53)press(NEXT_PAGE);for(int k=0;k<8;k++)ui_step(10);fwrite(panel,1,1024,out);}fclose(out);puts("PIG PASS");
     fail=1;mark(0,0);commit();
     fail=1;lv_tick_inc(100);commit();
-    fail=1;lv_tick_inc(100);commit();
+    fail=1;lv_tick_inc(200);commit();
     assert(fail_streak==3);lv_tick_inc(999);commit();assert(restores==0);
     missing=1;lv_tick_inc(1);commit();assert(restores==0 && fail_streak==3);
     missing=0;lv_tick_inc(1000);commit();assert(restores==1 && !fail_streak && !memcmp(frame,panel,1024));
+    press(F1_LONG);assert(page==MENU);
+    cursor=TOUR;press(F1_LONG);assert(suite==BENCHMARK);
+    press(NEXT_PAGE);assert(!suite && !running && page==MENU);
+    press(F1_LONG);
+    for(unsigned j=0;j<40000 && suite;j++)ui_step(10);
+    assert(!suite && pass_no==3 && page==MENU && !fail_streak && errors==expected_errors+1);
+    assert(lv_mem_test()==LV_RES_OK);
+    ui_step(10);assert(ui_wait_ms()==100);
+    open_item(WAVE);press(NEXT_PAGE);
+    sim.wall=87;ui_step(1000);assert(wave_period()==80);
+    sim.wall=65;ui_step(1000);assert(wave_period()==80);
+    sim.wall=40;ui_step(1000);assert(wave_period()==40);
+    press(AUTO_MODE);cursor=TOUR;press(F1_LONG);fail=1;
+    for(unsigned i=0;i<5 && suite;i++)ui_step(10);
+    assert(!suite && !running && page==MENU);
+    ui_step(200);assert(!fail_streak);
     lv_mem_monitor_t mm;lv_mem_monitor(&mm);
     printf("HOST peak=%u largest=%u routed=%u\n",(unsigned)mm.max_used,(unsigned)mm.free_biggest_size,routed);
     puts("108/108 full frame comparisons passed");
-    puts("STUDIO7 PASS");return 0;
+    puts("STUDIO8 PASS");return 0;
 }
-
-

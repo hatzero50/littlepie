@@ -26,6 +26,7 @@ void trace_read(unsigned char *out)
 /* Separate mailbox keeps F2 usable during overload. Only GUI consumes. */
 typedef struct {uint32_t generation, sent;} Probe;
 static hi_u32 mailbox;
+static unsigned holds;
 static unsigned level,generation,rejected,available;
 static unsigned delivered,delay_sum,longest;
 static uint32_t opened;
@@ -33,9 +34,9 @@ static volatile unsigned mix;
 static unsigned busy_after,producer,attempts,priority=22,producer_ready;
 static void report_load(unsigned old,unsigned sent,unsigned lost,unsigned duration)
 {
-    printf("STUDIO7 END level=%u prio=%u ms=%u attempted=%u failed=%u received=%u mean=%u max=%u\n",
+    printf("STUDIO8 END level=%u prio=%u ms=%u attempted=%u failed=%u received=%u mean=%u max=%u holds=%u\n",
         old,priority,duration,sent,lost,delivered,
-        delivered?delay_sum/delivered:0,longest);
+        delivered?delay_sum/delivered:0,longest,holds);
 }
 void load_set(unsigned value)
 {
@@ -50,7 +51,7 @@ void load_set(unsigned value)
         hi_u32 actual=0;
         if(!ready_now || hi_task_set_priority(id,want) ||
            hi_task_get_priority(id,&actual) || actual!=want){
-            printf("STUDIO7 priority unavailable\n");
+            printf("STUDIO8 priority unavailable\n");
             if(ready_now && !hi_task_set_priority(id,22))priority=22;
             value=0;
         }else priority=actual;
@@ -62,11 +63,11 @@ void load_set(unsigned value)
         }
     }
     hi_task_lock();
-    level=available?value:0;attempts=rejected=0;
+    level=available?value:0;attempts=rejected=holds=0;
     opened=hi_get_milli_seconds();
     hi_task_unlock();
     delivered=delay_sum=longest=0;
-    if(level)printf("STUDIO7 BEGIN level=%u prio=%u drain=%u\n",level,priority,level==4?8u:4u);
+    if(level)printf("STUDIO8 BEGIN level=%u prio=%u drain=%u\n",level,priority,level==4?8u:4u);
 }
 static void service(void)
 {
@@ -94,19 +95,34 @@ static hi_void *load_task(hi_void *arg)
     hi_task_lock();
     producer=hi_task_get_current_id();producer_ready=1;
     hi_task_unlock();
-    static const unsigned burst[]={0,1,4,12,12,12,12};
+    publish(3,1);
+    static const unsigned burst[]={0,1,4,12,12,12,12,12};
     for(;;){
         hi_task_lock();
         unsigned id=generation,v=level;
         hi_task_unlock();
-        if(!v || v>6){hi_sleep(100);continue;}
+        if(!v || v>7){hi_sleep(100);continue;}
         for(unsigned i=0;i<burst[v];i++){
             /* Pace the same 12 attempts over 3 sub-batches in mode 6. */
-            if(v==6 && i && i%4==0){
+            if(v>=6 && i && i%4==0){
                 hi_sleep(10);
                 hi_task_lock();
                 unsigned changed=id!=generation;
                 hi_task_unlock();
+                if(changed)break;
+            }
+            /* Reserve room for the next four probes. Only one producer.
+               Wait at most 40 ms, then expose overload via real send errors. */
+            if(v==7 && i%4==0){
+                unsigned changed=0;
+                for(unsigned wait=0;wait<4 && hi_msg_queue_get_msg_num(mailbox)>4;wait++){
+                    hi_sleep(10);
+                    hi_task_lock();
+                    changed=id!=generation;
+                    if(!changed)holds++;
+                    hi_task_unlock();
+                    if(changed)break;
+                }
                 if(changed)break;
             }
             Probe p={id,hi_get_milli_seconds()};
@@ -118,7 +134,7 @@ static hi_void *load_task(hi_void *arg)
         /* Bounded arithmetic work, no spin waiting or scheduler lock. */
         unsigned work=v>3?3:v;
         for(unsigned i=0;i<work*work*512;i++)mix=mix*1664525u+1013904223u;
-        hi_sleep(v==6?20:40);
+        hi_sleep(v>=6?20:40);
     }
     return NULL;
 }

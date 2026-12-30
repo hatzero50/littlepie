@@ -1,29 +1,35 @@
-# LittlePie · BearPi-HM Nano 上的 LVGL 移植
+# LittlePie · 第八版
 
-第七版在 OpenHarmony 轻量系统上运行 LVGL 8.3.11，驱动 Hi3861 上的 128 × 64 单色 OLED。GUI 任务集中处理 LVGL 调用，两个按键任务通过消息队列投递事件。独立的压测队列用于观察生产节奏和任务优先级对延迟、吞吐量的影响。
+在 BearPi-HM Nano（Hi3861）上移植 LVGL 8.3.11，使用 OpenHarmony 轻量系统的任务、消息队列和 I²C 驱动 128 × 64 单色 OLED。
 
-## 运行
+**验证范围**　已做主机测试和 32 位 SDK 头文件语法检查。第八版还需在课程 Ubuntu 环境中交叉编译并上板验证。[第七版实测基线](BearPiOut/seven-tfVxp8jQ/第七版实板验收.md) 与 [原始版本](https://github.com/hatzero50/littlepie/tree/c79aa7beab5722fe7a30a9b67d7207864cbd5f8f) 单独保留。seven-local.sh 只用于第七版。
 
-1. 使用已配置课程工具链的 Ubuntu 环境，工程位于 `~/bearpi-os-course/bearpi-hm_nano`。先备份自行修改过的同名 sample 目录。构建脚本会复制示例到课程工程，退出时恢复原 sample/BUILD.gn 选择。
-2. 在仓库根目录运行 `bash seven-local.sh`。脚本内嵌本次验收的源码快照，适合复现原版。修改代码后请将 [studio7_oled](studio7_oled) 复制到课程工程的 `applications/BearPi/BearPi-HM_Nano/sample/`，在 sample/BUILD.gn 中选用 `studio7_oled:studio_display`，在工程根目录运行 `python build.py BearPi-HM_Nano`。
-3. 使用 HiBurn 烧录导出的 allinone.bin。串口配置为 115200 8N1。OLED 使用 I²C0，GPIO9 接 SCL，GPIO10 接 SDA。GPIO11 留给 F1，请断开 DHT11。
-4. F2 短按切换、长按约一秒松开进入或返回。菜单短按 F1 进入草帽小猪彩蛋，F1 跳跃，F2 喂食。
+## 上板与操作
 
-## 实板结果
+1. 使用已安装课程工具链的 Ubuntu，确认存在 ~/bearpi-os-course/env.sh 和 bearpi-hm_nano 工程。示例选择应为 lvgl_oled、studio6_oled、studio6pig_oled、studio7_oled 或 studio8_oled。先保存本地对同名示例的修改。
+2. 仓库根目录执行 `bash build8.sh`。脚本复制当前源码，备份已有同名示例，退出时恢复 sample/BUILD.gn 选择。没有共享文件夹时，在本机运行 `python work/pack8.py`，仅复制生成的 eight-local.sh 到 Ubuntu 主目录，执行 `bash ~/eight-local.sh`。
+3. 看到 STUDIO8 EXPORT OK 后，使用打印路径中的 Hi3861_wifiiot_app_allinone.bin 烧录。串口 115200 8N1。OLED 的 SCL 接 GPIO9，SDA 接 GPIO10，GPIO11 留给 F1，断开 DHT11。
+4. F2 短按选择、长按约一秒松开进入或返回。菜单短按 F1 进入小猪彩蛋，F1 跳跃、F2 喂食、长按退出。
+5. **自动实验**　先开始串口记录。菜单选中 9/12 时长按 F1 松开。长按 F2 仍为自动轮播。实验中任一按键可取消。自动实验依次运行三轮，每轮含三个刷新场景和七个约 12 秒的队列档位，光压测就需要约 4 分 12 秒。最后一次软件注入模拟单次写失败，不需要拔线。结束后返回菜单。
+6. 核对串口出现 `STUDIO8 SUITE complete pass=3`。用 UTF-8 保存串口日志，执行 `python -X utf8 work/results8.py board.log` 输出 Markdown 统计。只读取最后一次启动的实验。缺帧、中止、档位时长偏离 11.5～13 秒、栈异常或缺失故障恢复记录会拒绝汇总。
 
-每项测试含四轮，每轮每种策略刷新 12 帧。下表为每帧耗时中位数，单位为 ms。
+## 五项改动
 
-| 场景 | 全屏 | 单段 | 分段 | 自适应 |
-|---|---:|---:|---:|---:|
-| 进度条 | 122.14 | 8.83 | 8.84 | 8.84 |
-| 双点 | 117.85 | 15.19 | 4.48 | 4.41 |
-| 波形 | 129.86 | 57.26 | 42.39 | 39.93 |
+| 模块 | 行为与验证方法 |
+|---|---|
+| 刷新调度 | GUI 在菜单最多等消息 100 ms，按键到达即可唤醒。波形页按剩余时间等待，GUI 忙碌时间占比达到 80% 时将 40 ms 动画周期调为 80 ms，回落至 50% 时恢复。该占比包括同步写屏时间。计时实验保留原策略。 |
+| OLED 恢复 | 区分定位、数据和初始化失败，保留脏列，前两次分别等待 100、200 ms，连续三次失败后每秒尝试重新初始化，成功后整屏重发。记录恢复时间。自动实验遇到非预期写屏错误会终止。 |
+| 队列流控 | 11/12 增加“自动”档。每轮 3 × 4 条，在固定分批基础上检查 8 槽队列。剩余槽位不足 4 个时每次多等 10 ms，每组上限 40 ms，随后尝试发送并如实统计失败。holds 为额外等待次数。比较失败率时应同时查看实际尝试速率和接收速率。 |
+| 资源观测 | 默认 16 KiB，STUDIO_POOL_KB 可配置。每轮结束记录 LVGL 空闲量、最大连续块、碎片率和 GUI、F2、F1、生产任务的栈峰值与溢出标记。未在实板验证前保留原栈大小。 |
+| 自动测试 | 3 轮 × 3 场景 × 4 种策略 × 4 次轮换 × 12 帧，共 1728 帧。统计每轮四次耗时的中位数，汇总三轮均值、中位数和样本标准差。压测独立统计 21 条 END 记录。 |
 
-共计 576 帧有效数据。另一次实验因写屏错误中止，驱动重试恢复，该批次未参与统计。
+## 主机复现
 
-队列容量为 8。将每轮 12 条消息拆成三批后，本轮发送失败率从 33.72% 降至 0%，每秒接收量从 190.82 增至 280.76 条。分批档持续 18.45 秒，切档时仍有 4 条未计入接收量。各档实际发送速率不同，完整对照仅做了一轮。
+在仓库根目录使用 Python 3.8+ 和 GCC，运行 `python -X utf8 work/check8.py`。测试程序会在 work 下生成模拟屏幕数据。主机时间与队列模型只用于验证逻辑。
 
-- [接线、菜单与主机测试步骤](第七版操作与验证.md)
-- [实板验收与异常记录](BearPiOut/seven-tfVxp8jQ/第七版实板验收.md)
-- [串口日志、CSV 与离线图表](BearPiOut/seven-tfVxp8jQ) · 在本地打开实板数据.html，或在仓库根目录执行 `python work/board7.py` 重新生成。
-- [LVGL 许可](studio7_oled/lvgl/LICENCE.txt) · [字体许可](studio7_oled/OFL.txt)
+- 16 KiB 与 12 KiB 分别核对 108 次画面，覆盖自动流程、取消、故障退避和恢复、波形限速、菜单与彩蛋。
+- 穷举 65,536 种变化列组合，对照 21,523,361 种划分。
+- 延迟消费模拟中，连续跳过两次消费机会，固定分批失败 4/12，自适应档多等 10 ms 后失败 0/12。持续阻塞测试仍产生 4 次失败，验证等待有界。
+- 统计脚本使用合成队列记录测试格式及异常拦截。正式结果以开发板串口日志为准。
+
+- [LVGL 许可](studio8_oled/lvgl/LICENCE.txt) · [字体许可](studio8_oled/OFL.txt)

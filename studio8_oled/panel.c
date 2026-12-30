@@ -53,12 +53,14 @@ unsigned int panel_write(unsigned page, unsigned left, unsigned right, const uns
     if (page>=8 || right>=128 || left>right) return 1;
     hi_u8 pos[] = {0, (hi_u8)(0xb0+page), (hi_u8)(left&15), (hi_u8)(0x10|(left>>4))};
     hi_u32 rc = send_bytes(addr,pos,sizeof pos);
+    if(rc){printf("STUDIO8 I2C stage=position rc=0x%08lx\n",(unsigned long)rc);return rc;}
     while (!rc && left<=right) {
         hi_u8 buf[17] = {0x40};
         unsigned n = right-left+1;
         if (n>16) n=16;
         for (unsigned i=0;i<n;i++) buf[i+1]=pixels[left+i];
         rc=send_bytes(addr,buf,n+1);
+        if(rc)printf("STUDIO8 I2C stage=data rc=0x%08lx\n",(unsigned long)rc);
         left+=n;
     }
     return rc;

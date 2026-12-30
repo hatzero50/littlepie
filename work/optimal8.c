@@ -1,5 +1,5 @@
 /* Host-only check. Enumerate every cut set independently of the firmware DP. */
-#include "../studio7_oled/ui.c"
+#include "../studio8_oled/ui.c"
 #include <assert.h>
 #include <limits.h>
 unsigned panel_recover(void){return 0;}
