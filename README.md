@@ -2,7 +2,7 @@
 
 在 BearPi-HM Nano（Hi3861）上移植 LVGL 8.3.11，使用 OpenHarmony 轻量系统的任务、消息队列和 I²C 驱动 128 × 64 单色 OLED。
 
-**验证范围**　已做主机测试和 32 位 SDK 头文件语法检查。第八版还需在课程 Ubuntu 环境中交叉编译并上板验证。[第七版实测基线](BearPiOut/seven-tfVxp8jQ/第七版实板验收.md) 与 [原始版本](https://github.com/hatzero50/littlepie/tree/c79aa7beab5722fe7a30a9b67d7207864cbd5f8f) 单独保留。seven-local.sh 只用于第七版。
+**验证范围**　已做主机测试和 32 位 SDK 头文件语法检查。第八版已交叉编译、烧录并在实板完成三轮自动实验。串口中断造成第一轮刷新数据不完整，保留两轮完整刷新和三轮队列结果。详见[实板记录](results/studio8/第八版实板记录.md)。[第七版实测基线](BearPiOut/seven-tfVxp8jQ/第七版实板验收.md) 与 [原始版本](https://github.com/hatzero50/littlepie/tree/c79aa7beab5722fe7a30a9b67d7207864cbd5f8f) 单独保留。seven-local.sh 只用于第七版。
 
 ## 上板与操作
 
