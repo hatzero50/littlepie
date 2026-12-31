@@ -16,7 +16,7 @@ def summarize(log, *, host=False):
     require(start and end and end.groups() == ("complete", "3"), "最后一次实验未完整结束")
     block = block[:end.start()]
     soak, water, begins = [], [], []
-    require("CAPTURE81 disconnected" not in block and "BearPi STUDIO81" not in block,
+    require("CAPTURE81 disconnected" not in block and "BearPi STUDIO" not in block,
             "实验期间串口断开或重启，请重新采集")
     rows, loads, stacks, snaps = [], [], [], []
     for line in block.splitlines():

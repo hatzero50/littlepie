@@ -10,3 +10,5 @@ __pycache__/
 BearPiOut/eight-*/
 eight-local.sh
 eight81-local.sh
+nine-local.sh
+BearPiOut/nine-*/

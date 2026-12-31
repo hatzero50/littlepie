@@ -6,6 +6,7 @@
 #ifndef STUDIO_RATE
 #define STUDIO_RATE 400000U
 #endif
+unsigned panel_contrast(unsigned value);
 unsigned panel_rate(void);
 unsigned int panel_recover(void);
 unsigned int panel_init(void);

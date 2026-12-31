@@ -104,7 +104,7 @@ static hi_void *key_task(hi_void *arg)
 static hi_void *display_task(hi_void *arg)
 {
     (void)arg;
-    printf("BearPi STUDIO81 LVGL 8.3.11 start\n");
+    printf("BearPi STUDIO9 LVGL 8.3.11 start\n");
     while (panel_init()) hi_sleep(1500);
     publish(0,1);ui_init();
     hi_u32 last=hi_get_milli_seconds(),base=last,spent=0;

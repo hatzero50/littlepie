@@ -74,6 +74,8 @@ static_library("studio_display") {
     "lvgl/src/misc/lv_txt.c",
     "lvgl/src/misc/lv_txt_ap.c",
     "lvgl/src/misc/lv_utils.c",
+    "lvgl/src/widgets/lv_slider.c",
+    "lvgl/src/widgets/lv_switch.c",
     "lvgl/src/widgets/lv_bar.c",
     "lvgl/src/widgets/lv_img.c",
     "lvgl/src/widgets/lv_label.c",

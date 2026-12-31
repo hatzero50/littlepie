@@ -13,6 +13,11 @@ static hi_u32 send_bytes(hi_u8 address, hi_u8 *bytes, hi_u32 size)
 }
 
 static hi_u8 addr;
+unsigned panel_contrast(unsigned value)
+{
+    hi_u8 cmd[]={0,0x81,(hi_u8)value};
+    return send_bytes(addr,cmd,sizeof cmd);
+}
 static unsigned rate=100000U;
 unsigned panel_rate(void){return rate;}
 static unsigned probe(void);

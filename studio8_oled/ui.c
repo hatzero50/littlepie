@@ -466,6 +466,7 @@ static void advance_suite(void)
         }
     }
 }
+#include "desktop.inc"
 static void dispatch(Event e,uint32_t lag)
 {
     if(!title)return;
@@ -477,6 +478,10 @@ static void dispatch(Event e,uint32_t lag)
     }
     interactive=1;
     if(suite){finish_suite("cancel");return;}
+    if(screen9!=LEGACY9){key9(e.kind);return;}
+    if(page==MENU && e.kind==F1_LONG && cursor!=TOUR){
+        go9(HOME9);return;
+    }
     if(page==MENU && cursor==TOUR && e.kind==F1_LONG && !fail_streak){
         printf("STUDIO81 SUITE start hz=%u packet=%u\n",panel_rate(),STUDIO_PACKET);
         pass_no=1;expected_errors=errors;suite=BENCHMARK;
@@ -601,8 +606,7 @@ void ui_init(void)
     lv_obj_set_style_border_color(bar,lv_color_white(),0);
     lv_obj_set_style_bg_opa(bar,LV_OPA_COVER,LV_PART_INDICATOR);
     lv_obj_set_style_bg_color(bar,lv_color_white(),LV_PART_INDICATOR);
-    lv_refr_now(display);
-    printf("STUDIO81 LVGL first frame errors=%u\n",errors);
+
     for(unsigned i=0;i<2;i++){
         dots[i]=lv_obj_create(scr);
         lv_obj_remove_style_all(dots[i]);
@@ -632,8 +636,10 @@ void ui_init(void)
     lv_obj_set_size(pig_layer,WIDTH,HEIGHT);
     lv_obj_set_style_bg_color(pig_layer,lv_color_black(),0);
     lv_obj_set_style_bg_opa(pig_layer,LV_OPA_COVER,0);
+    lv_obj_add_event_cb(pig_layer,draw9,LV_EVENT_DRAW_MAIN_END,NULL);
     lv_obj_add_event_cb(pig_layer,pig_draw,LV_EVENT_DRAW_MAIN_END,NULL);
-    enter(MENU);init_keys();lv_refr_now(display);
+    enter(MENU);init_keys();init9(scr);lv_refr_now(display);
+    printf("STUDIO81 LVGL first frame errors=%u\n",errors);
 }
 void ui_step(unsigned elapsed_ms)
 {
@@ -641,6 +647,7 @@ void ui_step(unsigned elapsed_ms)
     unsigned old=up;up+=elapsed_ms;
     if(age<12000)age+=elapsed_ms;
     lv_tick_inc(elapsed_ms);
+    tick9(elapsed_ms);
     if(suite && suite!=RETRY_TEST && (errors!=expected_errors || fail_streak)){
         finish_suite("display_error");return;
     }
@@ -706,6 +713,7 @@ void ui_step(unsigned elapsed_ms)
 /* Values are upper bounds on input wait, not fixed sleeps. */
 unsigned ui_wait_ms(void)
 {
+    if(transition9 || screen9==BOOT9 || screen9==ART9 || screen9==TIMER9 || screen9==QUEUE9)return 20;
     if(running || fail_streak || page==PRESSURE || page==PIG || interactive)return 10;
     if(page==WAVE){
         unsigned period=wave_period();

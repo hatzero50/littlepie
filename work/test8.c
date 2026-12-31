@@ -2,6 +2,7 @@
 #include <assert.h>
 static unsigned char panel[8][128],ref[3][12][8][128];
 static unsigned missing;
+unsigned panel_contrast(unsigned value){return value>255;}
 unsigned panel_rate(void){return STUDIO_RATE;}
 unsigned panel_recover(void){return missing;}
 static unsigned us,fail,offline;
@@ -47,8 +48,45 @@ static void extra(void){
     }
 }
 
+static void desktop_test(void)
+{
+    snap(90);ui_step(1200);snap(91);assert(screen9==HOME9);
+    press(AUTO_MODE);snap(92);
+    press(AUTO_MODE);
+    for(int i=0;i<4;i++){snap(93+i);press(NEXT_PAGE);}
+    press(F1_TAP);unsigned still=animFrame9;ui_step(200);assert(animFrame9==still);
+    press(F1_LONG);press(F1_LONG);
+    press(NEXT_PAGE);press(AUTO_MODE);snap(97);press(AUTO_MODE);snap(98);
+    press(AUTO_MODE);press(NEXT_PAGE);press(AUTO_MODE);press(F1_TAP);press(AUTO_MODE);
+    assert(clockSet9 && clock9==7140000);
+    press(F1_LONG);press(NEXT_PAGE);press(AUTO_MODE);press(F1_TAP);ui_step(3200);press(NEXT_PAGE);snap(99);
+    press(F1_LONG);press(NEXT_PAGE);press(AUTO_MODE);snap(100);
+    assert(screen9==CALC9 && watch9>lap9);
+    for(const char *p="36x7=";*p;p++)calc9(*p);
+    assert(lhs9==25200);calc9('/');calc9('0');calc9('=');assert(err9);
+    calc9('C');for(const char *p="1.24-2.5=";*p;p++)calc9(*p);assert(lhs9==-126);
+    press(F1_LONG);press(F1_LONG);press(NEXT_PAGE);press(AUTO_MODE);snap(101);
+    assert(page==PIG);press(F1_LONG);ui_step(10);
+    press(NEXT_PAGE);press(AUTO_MODE);snap(102);press(F1_TAP);
+    assert(!lv_obj_has_state(toggle9,LV_STATE_CHECKED));
+    press(NEXT_PAGE);press(F1_TAP);assert(lv_slider_get_value(slide9)==70);
+    press(F1_LONG);press(NEXT_PAGE);press(AUTO_MODE);snap(103);
+    press(AUTO_MODE);for(int i=0;i<210;i++)ui_step(10);
+    assert(screen9==RESULT9);snap(104);
+    for(int i=0;i<3;i++){press(F1_LONG);press(NEXT_PAGE);press(AUTO_MODE);snap(105+i);}
+    assert(!sim.level && screen9==MEM9);
+    press(F1_LONG);press(F1_LONG);press(NEXT_PAGE);press(AUTO_MODE);snap(108);
+    press(F1_TAP);assert(contrast9==3);
+    press(F1_LONG);press(F1_TAP);press(AUTO_MODE);press(NEXT_PAGE);press(AUTO_MODE);
+    assert(screen9==LEGACY9 && page==MENU && lv_mem_test()==LV_RES_OK);
+    press(F1_LONG);assert(screen9==HOME9);
+    press(AUTO_MODE);press(NEXT_PAGE);press(AUTO_MODE);
+    assert(suite==BENCHMARK);press(NEXT_PAGE);assert(!suite);
+    cursor=0;render();sync_focus();
+    puts("STUDIO9 DESKTOP PASS");
+}
 int main(void){
-    ui_init();assert(focus);assert(lv_group_get_focused(focus)==icons[0]);snap(0);open_item(TASKS);assert(lv_group_get_focused(focus)==title);snap(1);
+    ui_init();assert(focus);desktop_test();assert(lv_group_get_focused(focus)==icons[0]);snap(0);open_item(TASKS);assert(lv_group_get_focused(focus)==title);snap(1);
     press(NEXT_PAGE);assert(view==1);offline=1;press(NEXT_PAGE);assert(view==2);
     offline=0;press(AUTO_MODE);open_item(QUEUE);ui_receive((Event){NO_REPLY,0,0},29);
     press(NEXT_PAGE);snap(2);press(AUTO_MODE);

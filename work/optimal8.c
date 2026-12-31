@@ -2,6 +2,7 @@
 #include "../studio8_oled/ui.c"
 #include <assert.h>
 #include <limits.h>
+unsigned panel_contrast(unsigned value){return value>255;}
 unsigned panel_rate(void){return STUDIO_RATE;}
 unsigned panel_recover(void){return 0;}
 static Lab sim={1,0,50,12,47,94,38};

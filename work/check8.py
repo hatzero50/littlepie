@@ -32,7 +32,7 @@ def parser_test(log):
 if __name__ == "__main__":
     for kb in (16,12):
         log = test("host"+str(kb), "test8", "-DSTUDIO_POOL_KB="+str(kb), "@work/eight.rsp")
-        assert "STUDIO81 PASS" in log
+        assert "STUDIO81 PASS" in log and "STUDIO9 DESKTOP PASS" in log
         print(kb, "KiB", *log.splitlines()[-3:])
         parser_test(log)
     print(test("panel81", "panel81", "-Iwork/mock81").splitlines()[-1])

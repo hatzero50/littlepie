@@ -13,7 +13,7 @@ with tarfile.open(fileobj=archive, mode="w:gz") as tar:
 data = archive.getvalue()
 script = b"""#!/usr/bin/env bash
 set -eo pipefail
-dir=$(mktemp -d "$HOME/eight81-local-XXXXXXXX")
+dir=$(mktemp -d "$HOME/nine-local-XXXXXXXX")
 cd "$dir"
 base64 -d > eight.tar.gz <<'END_EIGHT'
 """ + base64.encodebytes(data) + b"""END_EIGHT
@@ -21,8 +21,8 @@ echo '""" + hashlib.sha256(data).hexdigest().encode() + b"""  eight.tar.gz' | sh
 tar xzf eight.tar.gz
 bash build8.sh
 if [ -d /mnt/hgfs/BearPiOut ] && [ -w /mnt/hgfs/BearPiOut ]; then
-    cp -R "$dir"/BearPiOut/eight-* /mnt/hgfs/BearPiOut/ || echo "Use manual copy"
+    cp -R "$dir"/BearPiOut/nine-* /mnt/hgfs/BearPiOut/ || echo "Use manual copy"
 fi
 echo "Output directory: $dir/BearPiOut"
 """
-Path("eight81-local.sh").write_bytes(script)
+Path("nine-local.sh").write_bytes(script)
