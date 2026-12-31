@@ -2,6 +2,8 @@
 
 面向 BearPi-HM Nano 的 OpenHarmony 轻量系统 LVGL 8.3.11 移植。沿用 studio8_oled 工程路径，串口版本标记为 STUDIO81。第八版的[原始实验记录](results/studio8/第八版实板记录.md)只作对照。
 
+[V8.1 实板验收与复核数据](results/studio81/README.md)
+
 ## 上板与操作
 
 1. 使用已安装课程工具链的 Ubuntu，确认存在 ~/bearpi-os-course/env.sh 和 bearpi-hm_nano 工程。示例选择应为 lvgl_oled、studio6_oled、studio6pig_oled、studio7_oled 或 studio8_oled。先保存本地对同名示例的修改。
