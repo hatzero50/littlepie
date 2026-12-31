@@ -26,7 +26,11 @@ Ubuntu 在仓库根执行 `bash build8.sh`，或在 Windows 执行 `python work/
 
 主机运行 `python -X utf8 work/check8.py`，需要 GCC。测试覆盖桌面导航、计时、计算、控件、实验入口和旧版回归。已包含 scenes.h，固件编译无需生成资源。需要修改美术时，可在 Windows 仓库根目录使用 Pillow 运行 work/art9.py，依赖系统中文字体及 Consolas。
 
-实板采集沿用 `work/capture81.ps1` 和 `work/results81.py`。V9 的板端数据待验证。以下保留历史基线，旧版本命令和数据仅适用于对应分支。
+V9 已在 BearPi-HM Nano 上烧录启动，现场确认星光桌面显示正常。串口记录显示 I²C 初始化成功（400 kHz，32 字节分包），按键驱动就绪，LVGL 首帧错误数为 0。完整自动验收结果待补，尚未确认长时间运行稳定性。
+
+本次实板固件 `Hi3861_wifiiot_app_allinone.bin` 的 SHA-256 为 `ad8e2d5d0cc08ccdb541cc19195456adb23339ff5fb7892169cbe98e68e786e0`。
+
+实板采集沿用 `work/capture81.ps1` 和 `work/results81.py`。以下保留历史基线，旧版本命令和数据仅适用于对应分支。
 
 ---
 
