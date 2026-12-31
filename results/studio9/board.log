@@ -1,0 +1,378 @@
+STUDIO81 SUITE start hz=400000 packet=32
+STUDIO81 SNAP pass=1 pool=12288 free=6376 largest=6376 frag=0 errors=0 resets=0
+STUDIO81 STACK id=0 used=1056 peak=2788 size=6144 overflow=0
+STUDIO81 STACK id=1 used=384 peak=500 size=2048 overflow=0
+STUDIO81 STACK id=2 used=304 peak=420 size=2048 overflow=0
+STUDIO81 STACK id=3 used=304 peak=420 size=2048 overflow=0
+STUDIO81 BENCH run=1 profile=0 round=1 mode=0 frames=12 us=421168 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=1 profile=0 round=1 mode=1 frames=12 us=80351 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=1 profile=0 round=1 mode=2 frames=12 us=80421 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=1 profile=0 round=1 mode=3 frames=12 us=80339 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=1 profile=0 round=2 mode=1 frames=12 us=80610 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=1 profile=0 round=2 mode=2 frames=12 us=80239 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=1 profile=0 round=2 mode=3 frames=12 us=80522 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=1 profile=0 round=2 mode=0 frames=12 us=420005 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=1 profile=0 round=3 mode=2 frames=12 us=80232 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=1 profile=0 round=3 mode=3 frames=12 us=80525 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=1 profile=0 round=3 mode=0 frames=12 us=420226 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=1 profile=0 round=3 mode=1 frames=12 us=80457 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=1 profile=0 round=4 mode=3 frames=12 us=80405 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=1 profile=0 round=4 mode=0 frames=12 us=420262 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=1 profile=0 round=4 mode=1 frames=12 us=80309 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=1 profile=0 round=4 mode=2 frames=12 us=80149 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=2 profile=1 round=1 mode=0 frames=12 us=367673 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=2 profile=1 round=1 mode=1 frames=12 us=58552 bytes=1440 valid=1 wire=1596 dp=0
+STUDIO81 BENCH run=2 profile=1 round=1 mode=2 frames=12 us=27840 bytes=192 valid=1 wire=360 dp=1632
+STUDIO81 BENCH run=2 profile=1 round=1 mode=3 frames=12 us=27266 bytes=192 valid=1 wire=360 dp=24
+STUDIO81 BENCH run=2 profile=1 round=2 mode=1 frames=12 us=58530 bytes=1440 valid=1 wire=1596 dp=0
+STUDIO81 BENCH run=2 profile=1 round=2 mode=2 frames=12 us=28055 bytes=192 valid=1 wire=360 dp=1632
+STUDIO81 BENCH run=2 profile=1 round=2 mode=3 frames=12 us=27290 bytes=192 valid=1 wire=360 dp=24
+STUDIO81 BENCH run=2 profile=1 round=2 mode=0 frames=12 us=367569 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=2 profile=1 round=3 mode=2 frames=12 us=27907 bytes=192 valid=1 wire=360 dp=1632
+STUDIO81 BENCH run=2 profile=1 round=3 mode=3 frames=12 us=27301 bytes=192 valid=1 wire=360 dp=24
+STUDIO81 BENCH run=2 profile=1 round=3 mode=0 frames=12 us=367663 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=2 profile=1 round=3 mode=1 frames=12 us=58591 bytes=1440 valid=1 wire=1596 dp=0
+STUDIO81 BENCH run=2 profile=1 round=4 mode=3 frames=12 us=27146 bytes=192 valid=1 wire=360 dp=24
+STUDIO81 BENCH run=2 profile=1 round=4 mode=0 frames=12 us=367694 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=2 profile=1 round=4 mode=1 frames=12 us=58464 bytes=1440 valid=1 wire=1596 dp=0
+STUDIO81 BENCH run=2 profile=1 round=4 mode=2 frames=12 us=28001 bytes=192 valid=1 wire=360 dp=1632
+STUDIO81 BENCH run=3 profile=2 round=1 mode=0 frames=12 us=515771 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=3 profile=2 round=1 mode=1 frames=12 us=297512 bytes=4523 valid=1 wire=5099 dp=0
+STUDIO81 BENCH run=3 profile=2 round=1 mode=2 frames=12 us=277811 bytes=2207 valid=1 wire=3087 dp=62976
+STUDIO81 BENCH run=3 profile=2 round=1 mode=3 frames=12 us=248943 bytes=2207 valid=1 wire=3087 dp=374
+STUDIO81 BENCH run=3 profile=2 round=2 mode=1 frames=12 us=297993 bytes=4523 valid=1 wire=5099 dp=0
+STUDIO81 BENCH run=3 profile=2 round=2 mode=2 frames=12 us=278208 bytes=2207 valid=1 wire=3087 dp=62976
+STUDIO81 BENCH run=3 profile=2 round=2 mode=3 frames=12 us=249180 bytes=2207 valid=1 wire=3087 dp=374
+STUDIO81 BENCH run=3 profile=2 round=2 mode=0 frames=12 us=516311 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=3 profile=2 round=3 mode=2 frames=12 us=278278 bytes=2207 valid=1 wire=3087 dp=62976
+STUDIO81 BENCH run=3 profile=2 round=3 mode=3 frames=12 us=249026 bytes=2207 valid=1 wire=3087 dp=374
+STUDIO81 BENCH run=3 profile=2 round=3 mode=0 frames=12 us=514936 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=3 profile=2 round=3 mode=1 frames=12 us=297701 bytes=4523 valid=1 wire=5099 dp=0
+STUDIO81 BENCH run=3 profile=2 round=4 mode=3 frames=12 us=249190 bytes=2207 valid=1 wire=3087 dp=374
+STUDIO81 BENCH run=3 profile=2 round=4 mode=0 frames=12 us=515463 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=3 profile=2 round=4 mode=1 frames=12 us=298056 bytes=4523 valid=1 wire=5099 dp=0
+STUDIO81 BENCH run=3 profile=2 round=4 mode=2 frames=12 us=278249 bytes=2207 valid=1 wire=3087 dp=62976
+STUDIO81 BEGIN level=1 prio=22 drain=4
+STUDIO81 END level=1 prio=22 ms=12000 attempted=287 failed=0 received=287 mean=10 max=10 holds=0 blocked=0
+STUDIO81 BEGIN level=2 prio=22 drain=4
+STUDIO81 END level=2 prio=22 ms=12000 attempted=1152 failed=0 received=1152 mean=10 max=10 holds=0 blocked=0
+STUDIO81 BEGIN level=3 prio=22 drain=4
+STUDIO81 END level=3 prio=22 ms=12000 attempted=3444 failed=1148 received=2296 mean=15 max=20 holds=0 blocked=0
+STUDIO81 BEGIN level=4 prio=22 drain=8
+STUDIO81 END level=4 prio=22 ms=12000 attempted=3444 failed=1148 received=2296 mean=10 max=10 holds=0 blocked=0
+STUDIO81 BEGIN level=5 prio=19 drain=4
+STUDIO81 END level=5 prio=19 ms=12000 attempted=3576 failed=1224 received=2352 mean=6 max=40 holds=0 blocked=0
+STUDIO81 BEGIN level=6 prio=22 drain=4
+STUDIO81 END level=6 prio=22 ms=12000 attempted=3412 failed=0 received=3412 mean=10 max=10 holds=0 blocked=0
+STUDIO81 BEGIN level=7 prio=22 drain=4
+STUDIO81 END level=7 prio=22 ms=12000 attempted=3412 failed=0 received=3412 mean=10 max=10 holds=0 blocked=0
+STUDIO81 BEGIN level=8 prio=22 drain=4
+STUDIO81 END level=8 prio=22 ms=12000 attempted=3336 failed=192 received=3144 mean=14 max=40 holds=0 blocked=161
+STUDIO81 BEGIN level=9 prio=22 drain=4
+STUDIO81 END level=9 prio=22 ms=12000 attempted=3172 failed=0 received=3168 mean=15 max=40 holds=69 blocked=165
+STUDIO81 SNAP pass=1 pool=12288 free=6376 largest=6376 frag=0 errors=0 resets=0
+STUDIO81 STACK id=0 used=784 peak=2852 size=6144 overflow=0
+STUDIO81 STACK id=1 used=288 peak=500 size=2048 overflow=0
+STUDIO81 STACK id=2 used=304 peak=420 size=2048 overflow=0
+STUDIO81 STACK id=3 used=304 peak=420 size=2048 overflow=0
+STUDIO81 BENCH run=4 profile=0 round=1 mode=0 frames=12 us=420596 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=4 profile=0 round=1 mode=1 frames=12 us=80304 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=4 profile=0 round=1 mode=2 frames=12 us=80369 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=4 profile=0 round=1 mode=3 frames=12 us=80061 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=4 profile=0 round=2 mode=1 frames=12 us=80339 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=4 profile=0 round=2 mode=2 frames=12 us=80268 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=4 profile=0 round=2 mode=3 frames=12 us=80454 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=4 profile=0 round=2 mode=0 frames=12 us=420013 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=4 profile=0 round=3 mode=2 frames=12 us=80465 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=4 profile=0 round=3 mode=3 frames=12 us=80379 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=4 profile=0 round=3 mode=0 frames=12 us=420270 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=4 profile=0 round=3 mode=1 frames=12 us=80345 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=4 profile=0 round=4 mode=3 frames=12 us=80378 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=4 profile=0 round=4 mode=0 frames=12 us=420530 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=4 profile=0 round=4 mode=1 frames=12 us=80060 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=4 profile=0 round=4 mode=2 frames=12 us=80215 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=5 profile=1 round=1 mode=0 frames=12 us=367526 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=5 profile=1 round=1 mode=1 frames=12 us=58438 bytes=1440 valid=1 wire=1596 dp=0
+STUDIO81 BENCH run=5 profile=1 round=1 mode=2 frames=12 us=27848 bytes=192 valid=1 wire=360 dp=1632
+STUDIO81 BENCH run=5 profile=1 round=1 mode=3 frames=12 us=27118 bytes=192 valid=1 wire=360 dp=24
+STUDIO81 BENCH run=5 profile=1 round=2 mode=1 frames=12 us=58606 bytes=1440 valid=1 wire=1596 dp=0
+STUDIO81 BENCH run=5 profile=1 round=2 mode=2 frames=12 us=27977 bytes=192 valid=1 wire=360 dp=1632
+STUDIO81 BENCH run=5 profile=1 round=2 mode=3 frames=12 us=27194 bytes=192 valid=1 wire=360 dp=24
+STUDIO81 BENCH run=5 profile=1 round=2 mode=0 frames=12 us=367609 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=5 profile=1 round=3 mode=2 frames=12 us=27805 bytes=192 valid=1 wire=360 dp=1632
+STUDIO81 BENCH run=5 profile=1 round=3 mode=3 frames=12 us=27267 bytes=192 valid=1 wire=360 dp=24
+STUDIO81 BENCH run=5 profile=1 round=3 mode=0 frames=12 us=367475 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=5 profile=1 round=3 mode=1 frames=12 us=58551 bytes=1440 valid=1 wire=1596 dp=0
+STUDIO81 BENCH run=5 profile=1 round=4 mode=3 frames=12 us=27091 bytes=192 valid=1 wire=360 dp=24
+STUDIO81 BENCH run=5 profile=1 round=4 mode=0 frames=12 us=367917 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=5 profile=1 round=4 mode=1 frames=12 us=58400 bytes=1440 valid=1 wire=1596 dp=0
+STUDIO81 BENCH run=5 profile=1 round=4 mode=2 frames=12 us=28029 bytes=192 valid=1 wire=360 dp=1632
+STUDIO81 BENCH run=6 profile=2 round=1 mode=0 frames=12 us=515418 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=6 profile=2 round=1 mode=1 frames=12 us=297506 bytes=4523 valid=1 wire=5099 dp=0
+STUDIO81 BENCH run=6 profile=2 round=1 mode=2 frames=12 us=278416 bytes=2207 valid=1 wire=3087 dp=62976
+STUDIO81 BENCH run=6 profile=2 round=1 mode=3 frames=12 us=248828 bytes=2207 valid=1 wire=3087 dp=374
+STUDIO81 BENCH run=6 profile=2 round=2 mode=1 frames=12 us=297702 bytes=4523 valid=1 wire=5099 dp=0
+STUDIO81 BENCH run=6 profile=2 round=2 mode=2 frames=12 us=278133 bytes=2207 valid=1 wire=3087 dp=62976
+STUDIO81 BENCH run=6 profile=2 round=2 mode=3 frames=12 us=248632 bytes=2207 valid=1 wire=3087 dp=374
+STUDIO81 BENCH run=6 profile=2 round=2 mode=0 frames=12 us=514740 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=6 profile=2 round=3 mode=2 frames=12 us=277852 bytes=2207 valid=1 wire=3087 dp=62976
+STUDIO81 BENCH run=6 profile=2 round=3 mode=3 frames=12 us=249714 bytes=2207 valid=1 wire=3087 dp=374
+STUDIO81 BENCH run=6 profile=2 round=3 mode=0 frames=12 us=515636 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=6 profile=2 round=3 mode=1 frames=12 us=297637 bytes=4523 valid=1 wire=5099 dp=0
+STUDIO81 BENCH run=6 profile=2 round=4 mode=3 frames=12 us=248710 bytes=2207 valid=1 wire=3087 dp=374
+STUDIO81 BENCH run=6 profile=2 round=4 mode=0 frames=12 us=515982 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=6 profile=2 round=4 mode=1 frames=12 us=298071 bytes=4523 valid=1 wire=5099 dp=0
+STUDIO81 BENCH run=6 profile=2 round=4 mode=2 frames=12 us=278456 bytes=2207 valid=1 wire=3087 dp=62976
+STUDIO81 BEGIN level=1 prio=22 drain=4
+STUDIO81 END level=1 prio=22 ms=12000 attempted=287 failed=0 received=287 mean=10 max=10 holds=0 blocked=0
+STUDIO81 BEGIN level=2 prio=22 drain=4
+STUDIO81 END level=2 prio=22 ms=12000 attempted=1152 failed=0 received=1152 mean=10 max=10 holds=0 blocked=0
+STUDIO81 BEGIN level=3 prio=22 drain=4
+STUDIO81 END level=3 prio=22 ms=12000 attempted=3444 failed=1148 received=2296 mean=15 max=20 holds=0 blocked=0
+STUDIO81 BEGIN level=4 prio=22 drain=8
+STUDIO81 END level=4 prio=22 ms=12000 attempted=3444 failed=1148 received=2296 mean=10 max=10 holds=0 blocked=0
+STUDIO81 BEGIN level=5 prio=19 drain=4
+STUDIO81 END level=5 prio=19 ms=12000 attempted=3576 failed=1232 received=2344 mean=6 max=40 holds=0 blocked=0
+STUDIO81 BEGIN level=6 prio=22 drain=4
+STUDIO81 END level=6 prio=22 ms=12000 attempted=3412 failed=0 received=3412 mean=10 max=10 holds=0 blocked=0
+STUDIO81 BEGIN level=7 prio=22 drain=4
+STUDIO81 END level=7 prio=22 ms=12000 attempted=3412 failed=0 received=3412 mean=10 max=10 holds=0 blocked=0
+STUDIO81 BEGIN level=8 prio=22 drain=4
+STUDIO81 END level=8 prio=22 ms=12000 attempted=3328 failed=192 received=3132 mean=14 max=40 holds=0 blocked=162
+STUDIO81 BEGIN level=9 prio=22 drain=4
+STUDIO81 END level=9 prio=22 ms=12000 attempted=3160 failed=0 received=3156 mean=15 max=40 holds=71 blocked=165
+STUDIO81 SNAP pass=2 pool=12288 free=6376 largest=6376 frag=0 errors=0 resets=0
+STUDIO81 STACK id=0 used=784 peak=2852 size=6144 overflow=0
+STUDIO81 STACK id=1 used=288 peak=500 size=2048 overflow=0
+STUDIO81 STACK id=2 used=304 peak=420 size=2048 overflow=0
+STUDIO81 STACK id=3 used=304 peak=420 size=2048 overflow=0
+STUDIO81 BENCH run=7 profile=0 round=1 mode=0 frames=12 us=419921 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=7 profile=0 round=1 mode=1 frames=12 us=80403 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=7 profile=0 round=1 mode=2 frames=12 us=80270 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=7 profile=0 round=1 mode=3 frames=12 us=80415 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=7 profile=0 round=2 mode=1 frames=12 us=80375 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=7 profile=0 round=2 mode=2 frames=12 us=80528 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=7 profile=0 round=2 mode=3 frames=12 us=80230 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=7 profile=0 round=2 mode=0 frames=12 us=420218 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=7 profile=0 round=3 mode=2 frames=12 us=80625 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=7 profile=0 round=3 mode=3 frames=12 us=80264 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=7 profile=0 round=3 mode=0 frames=12 us=420080 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=7 profile=0 round=3 mode=1 frames=12 us=80335 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=7 profile=0 round=4 mode=3 frames=12 us=80139 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=7 profile=0 round=4 mode=0 frames=12 us=420257 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=7 profile=0 round=4 mode=1 frames=12 us=80324 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=7 profile=0 round=4 mode=2 frames=12 us=80273 bytes=228 valid=1 wire=396 dp=0
+STUDIO81 BENCH run=8 profile=1 round=1 mode=0 frames=12 us=367566 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=8 profile=1 round=1 mode=1 frames=12 us=58565 bytes=1440 valid=1 wire=1596 dp=0
+STUDIO81 BENCH run=8 profile=1 round=1 mode=2 frames=12 us=28071 bytes=192 valid=1 wire=360 dp=1632
+STUDIO81 BENCH run=8 profile=1 round=1 mode=3 frames=12 us=27133 bytes=192 valid=1 wire=360 dp=24
+STUDIO81 BENCH run=8 profile=1 round=2 mode=1 frames=12 us=58547 bytes=1440 valid=1 wire=1596 dp=0
+STUDIO81 BENCH run=8 profile=1 round=2 mode=2 frames=12 us=27949 bytes=192 valid=1 wire=360 dp=1632
+STUDIO81 BENCH run=8 profile=1 round=2 mode=3 frames=12 us=27290 bytes=192 valid=1 wire=360 dp=24
+STUDIO81 BENCH run=8 profile=1 round=2 mode=0 frames=12 us=367579 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=8 profile=1 round=3 mode=2 frames=12 us=28048 bytes=192 valid=1 wire=360 dp=1632
+STUDIO81 BENCH run=8 profile=1 round=3 mode=3 frames=12 us=27178 bytes=192 valid=1 wire=360 dp=24
+STUDIO81 BENCH run=8 profile=1 round=3 mode=0 frames=12 us=367577 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=8 profile=1 round=3 mode=1 frames=12 us=58554 bytes=1440 valid=1 wire=1596 dp=0
+STUDIO81 BENCH run=8 profile=1 round=4 mode=3 frames=12 us=27211 bytes=192 valid=1 wire=360 dp=24
+STUDIO81 BENCH run=8 profile=1 round=4 mode=0 frames=12 us=367560 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=8 profile=1 round=4 mode=1 frames=12 us=58430 bytes=1440 valid=1 wire=1596 dp=0
+STUDIO81 BENCH run=8 profile=1 round=4 mode=2 frames=12 us=28009 bytes=192 valid=1 wire=360 dp=1632
+STUDIO81 BENCH run=9 profile=2 round=1 mode=0 frames=12 us=515503 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=9 profile=2 round=1 mode=1 frames=12 us=298105 bytes=4523 valid=1 wire=5099 dp=0
+STUDIO81 BENCH run=9 profile=2 round=1 mode=2 frames=12 us=278036 bytes=2207 valid=1 wire=3087 dp=62976
+STUDIO81 BENCH run=9 profile=2 round=1 mode=3 frames=12 us=248573 bytes=2207 valid=1 wire=3087 dp=374
+STUDIO81 BENCH run=9 profile=2 round=2 mode=1 frames=12 us=297794 bytes=4523 valid=1 wire=5099 dp=0
+STUDIO81 BENCH run=9 profile=2 round=2 mode=2 frames=12 us=278035 bytes=2207 valid=1 wire=3087 dp=62976
+STUDIO81 BENCH run=9 profile=2 round=2 mode=3 frames=12 us=249236 bytes=2207 valid=1 wire=3087 dp=374
+STUDIO81 BENCH run=9 profile=2 round=2 mode=0 frames=12 us=515533 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=9 profile=2 round=3 mode=2 frames=12 us=278184 bytes=2207 valid=1 wire=3087 dp=62976
+STUDIO81 BENCH run=9 profile=2 round=3 mode=3 frames=12 us=249042 bytes=2207 valid=1 wire=3087 dp=374
+STUDIO81 BENCH run=9 profile=2 round=3 mode=0 frames=12 us=515602 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=9 profile=2 round=3 mode=1 frames=12 us=297667 bytes=4523 valid=1 wire=5099 dp=0
+STUDIO81 BENCH run=9 profile=2 round=4 mode=3 frames=12 us=249041 bytes=2207 valid=1 wire=3087 dp=374
+STUDIO81 BENCH run=9 profile=2 round=4 mode=0 frames=12 us=516370 bytes=12288 valid=1 wire=13536 dp=0
+STUDIO81 BENCH run=9 profile=2 round=4 mode=1 frames=12 us=297923 bytes=4523 valid=1 wire=5099 dp=0
+STUDIO81 BENCH run=9 profile=2 round=4 mode=2 frames=12 us=278023 bytes=2207 valid=1 wire=3087 dp=62976
+STUDIO81 BEGIN level=1 prio=22 drain=4
+STUDIO81 END level=1 prio=22 ms=12000 attempted=287 failed=0 received=287 mean=10 max=10 holds=0 blocked=0
+STUDIO81 BEGIN level=2 prio=22 drain=4
+STUDIO81 END level=2 prio=22 ms=12000 attempted=1152 failed=0 received=1152 mean=10 max=10 holds=0 blocked=0
+STUDIO81 BEGIN level=3 prio=22 drain=4
+STUDIO81 END level=3 prio=22 ms=12000 attempted=3444 failed=1145 received=2299 mean=15 max=20 holds=0 blocked=0
+STUDIO81 BEGIN level=4 prio=22 drain=8
+STUDIO81 END level=4 prio=22 ms=12000 attempted=3444 failed=1148 received=2296 mean=10 max=10 holds=0 blocked=0
+STUDIO81 BEGIN level=5 prio=19 drain=4
+STUDIO81 END level=5 prio=19 ms=12000 attempted=3576 failed=1232 received=2344 mean=6 max=40 holds=0 blocked=0
+STUDIO81 BEGIN level=6 prio=22 drain=4
+STUDIO81 END level=6 prio=22 ms=12000 attempted=3412 failed=0 received=3412 mean=10 max=10 holds=0 blocked=0
+STUDIO81 BEGIN level=7 prio=22 drain=4
+STUDIO81 END level=7 prio=22 ms=12000 attempted=3412 failed=0 received=3412 mean=10 max=10 holds=0 blocked=0
+STUDIO81 BEGIN level=8 prio=22 drain=4
+STUDIO81 END level=8 prio=22 ms=12000 attempted=3336 failed=192 received=3144 mean=14 max=40 holds=0 blocked=161
+STUDIO81 BEGIN level=9 prio=22 drain=4
+STUDIO81 END level=9 prio=22 ms=12000 attempted=3172 failed=0 received=3168 mean=15 max=40 holds=69 blocked=165
+STUDIO81 SNAP pass=3 pool=12288 free=6376 largest=6376 frag=0 errors=0 resets=0
+STUDIO81 STACK id=0 used=784 peak=2852 size=6144 overflow=0
+STUDIO81 STACK id=1 used=288 peak=500 size=2048 overflow=0
+STUDIO81 STACK id=2 used=304 peak=420 size=2048 overflow=0
+STUDIO81 STACK id=3 used=304 peak=420 size=2048 overflow=0
+STUDIO81 INJECT once
+STUDIO81 retry page=0
+STUDIO81 recovered resets=0 errors=1 elapsed_ms=100
+STUDIO81 SOAK minute=0 ms=0 frames=0 free=6376 largest=6376 frag=0 ok=1 errors=1 hz=400000
+STUDIO81 WATER id=0 peak=2852 size=6144 overflow=0
+STUDIO81 WATER id=1 peak=500 size=2048 overflow=0
+STUDIO81 WATER id=2 peak=420 size=2048 overflow=0
+STUDIO81 WATER id=3 peak=420 size=2048 overflow=0
+STUDIO81 SOAK minute=1 ms=60010 frames=304 free=6376 largest=6376 frag=0 ok=1 errors=1 hz=400000
+STUDIO81 WATER id=0 peak=2852 size=6144 overflow=0
+STUDIO81 WATER id=1 peak=500 size=2048 overflow=0
+STUDIO81 WATER id=2 peak=420 size=2048 overflow=0
+STUDIO81 WATER id=3 peak=420 size=2048 overflow=0
+STUDIO81 SOAK minute=2 ms=120010 frames=609 free=6376 largest=6376 frag=0 ok=1 errors=1 hz=400000
+STUDIO81 WATER id=0 peak=2852 size=6144 overflow=0
+STUDIO81 WATER id=1 peak=500 size=2048 overflow=0
+STUDIO81 WATER id=2 peak=420 size=2048 overflow=0
+STUDIO81 WATER id=3 peak=420 size=2048 overflow=0
+STUDIO81 SOAK minute=3 ms=180010 frames=914 free=6376 largest=6376 frag=0 ok=1 errors=1 hz=400000
+STUDIO81 WATER id=0 peak=2852 size=6144 overflow=0
+STUDIO81 WATER id=1 peak=500 size=2048 overflow=0
+STUDIO81 WATER id=2 peak=420 size=2048 overflow=0
+STUDIO81 WATER id=3 peak=420 size=2048 overflow=0
+STUDIO81 SOAK minute=4 ms=240010 frames=1219 free=6376 largest=6376 frag=0 ok=1 errors=1 hz=400000
+STUDIO81 WATER id=0 peak=2852 size=6144 overflow=0
+STUDIO81 WATER id=1 peak=500 size=2048 overflow=0
+STUDIO81 WATER id=2 peak=420 size=2048 overflow=0
+STUDIO81 WATER id=3 peak=420 size=2048 overflow=0
+STUDIO81 SOAK minute=5 ms=300010 frames=1524 free=6376 largest=6376 frag=0 ok=1 errors=1 hz=400000
+STUDIO81 WATER id=0 peak=2852 size=6144 overflow=0
+STUDIO81 WATER id=1 peak=500 size=2048 overflow=0
+STUDIO81 WATER id=2 peak=420 size=2048 overflow=0
+STUDIO81 WATER id=3 peak=420 size=2048 overflow=0
+STUDIO81 SOAK minute=6 ms=360010 frames=1829 free=6376 largest=6376 frag=0 ok=1 errors=1 hz=400000
+STUDIO81 WATER id=0 peak=2852 size=6144 overflow=0
+STUDIO81 WATER id=1 peak=500 size=2048 overflow=0
+STUDIO81 WATER id=2 peak=420 size=2048 overflow=0
+STUDIO81 WATER id=3 peak=420 size=2048 overflow=0
+STUDIO81 SOAK minute=7 ms=420010 frames=2134 free=6376 largest=6376 frag=0 ok=1 errors=1 hz=400000
+STUDIO81 WATER id=0 peak=2852 size=6144 overflow=0
+STUDIO81 WATER id=1 peak=500 size=2048 overflow=0
+STUDIO81 WATER id=2 peak=420 size=2048 overflow=0
+STUDIO81 WATER id=3 peak=420 size=2048 overflow=0
+STUDIO81 SOAK minute=8 ms=480010 frames=2439 free=6376 largest=6376 frag=0 ok=1 errors=1 hz=400000
+STUDIO81 WATER id=0 peak=2852 size=6144 overflow=0
+STUDIO81 WATER id=1 peak=500 size=2048 overflow=0
+STUDIO81 WATER id=2 peak=420 size=2048 overflow=0
+STUDIO81 WATER id=3 peak=420 size=2048 overflow=0
+STUDIO81 SOAK minute=9 ms=540010 frames=2744 free=6376 largest=6376 frag=0 ok=1 errors=1 hz=400000
+STUDIO81 WATER id=0 peak=2852 size=6144 overflow=0
+STUDIO81 WATER id=1 peak=500 size=2048 overflow=0
+STUDIO81 WATER id=2 peak=420 size=2048 overflow=0
+STUDIO81 WATER id=3 peak=420 size=2048 overflow=0
+STUDIO81 SOAK minute=10 ms=600010 frames=3049 free=6376 largest=6376 frag=0 ok=1 errors=1 hz=400000
+STUDIO81 WATER id=0 peak=2852 size=6144 overflow=0
+STUDIO81 WATER id=1 peak=500 size=2048 overflow=0
+STUDIO81 WATER id=2 peak=420 size=2048 overflow=0
+STUDIO81 WATER id=3 peak=420 size=2048 overflow=0
+STUDIO81 SOAK minute=11 ms=660010 frames=3354 free=6376 largest=6376 frag=0 ok=1 errors=1 hz=400000
+STUDIO81 WATER id=0 peak=2852 size=6144 overflow=0
+STUDIO81 WATER id=1 peak=500 size=2048 overflow=0
+STUDIO81 WATER id=2 peak=420 size=2048 overflow=0
+STUDIO81 WATER id=3 peak=420 size=2048 overflow=0
+STUDIO81 SOAK minute=12 ms=720010 frames=3659 free=6376 largest=6376 frag=0 ok=1 errors=1 hz=400000
+STUDIO81 WATER id=0 peak=2852 size=6144 overflow=0
+STUDIO81 WATER id=1 peak=500 size=2048 overflow=0
+STUDIO81 WATER id=2 peak=420 size=2048 overflow=0
+STUDIO81 WATER id=3 peak=420 size=2048 overflow=0
+STUDIO81 SOAK minute=13 ms=780010 frames=3964 free=6376 largest=6376 frag=0 ok=1 errors=1 hz=400000
+STUDIO81 WATER id=0 peak=2852 size=6144 overflow=0
+STUDIO81 WATER id=1 peak=500 size=2048 overflow=0
+STUDIO81 WATER id=2 peak=420 size=2048 overflow=0
+STUDIO81 WATER id=3 peak=420 size=2048 overflow=0
+STUDIO81 SOAK minute=14 ms=840010 frames=4269 free=6376 largest=6376 frag=0 ok=1 errors=1 hz=400000
+STUDIO81 WATER id=0 peak=2852 size=6144 overflow=0
+STUDIO81 WATER id=1 peak=500 size=2048 overflow=0
+STUDIO81 WATER id=2 peak=420 size=2048 overflow=0
+STUDIO81 WATER id=3 peak=420 size=2048 overflow=0
+STUDIO81 SOAK minute=15 ms=900010 frames=4574 free=6376 largest=6376 frag=0 ok=1 errors=1 hz=400000
+STUDIO81 WATER id=0 peak=2852 size=6144 overflow=0
+STUDIO81 WATER id=1 peak=500 size=2048 overflow=0
+STUDIO81 WATER id=2 peak=420 size=2048 overflow=0
+STUDIO81 WATER id=3 peak=420 size=2048 overflow=0
+STUDIO81 SOAK minute=16 ms=960010 frames=4879 free=6376 largest=6376 frag=0 ok=1 errors=1 hz=400000
+STUDIO81 WATER id=0 peak=2852 size=6144 overflow=0
+STUDIO81 WATER id=1 peak=500 size=2048 overflow=0
+STUDIO81 WATER id=2 peak=420 size=2048 overflow=0
+STUDIO81 WATER id=3 peak=420 size=2048 overflow=0
+STUDIO81 SOAK minute=17 ms=1020010 frames=5184 free=6376 largest=6376 frag=0 ok=1 errors=1 hz=400000
+STUDIO81 WATER id=0 peak=2852 size=6144 overflow=0
+STUDIO81 WATER id=1 peak=500 size=2048 overflow=0
+STUDIO81 WATER id=2 peak=420 size=2048 overflow=0
+STUDIO81 WATER id=3 peak=420 size=2048 overflow=0
+STUDIO81 SOAK minute=18 ms=1080010 frames=5489 free=6376 largest=6376 frag=0 ok=1 errors=1 hz=400000
+STUDIO81 WATER id=0 peak=2852 size=6144 overflow=0
+STUDIO81 WATER id=1 peak=500 size=2048 overflow=0
+STUDIO81 WATER id=2 peak=420 size=2048 overflow=0
+STUDIO81 WATER id=3 peak=420 size=2048 overflow=0
+STUDIO81 SOAK minute=19 ms=1140010 frames=5794 free=6376 largest=6376 frag=0 ok=1 errors=1 hz=400000
+STUDIO81 WATER id=0 peak=2852 size=6144 overflow=0
+STUDIO81 WATER id=1 peak=500 size=2048 overflow=0
+STUDIO81 WATER id=2 peak=420 size=2048 overflow=0
+STUDIO81 WATER id=3 peak=420 size=2048 overflow=0
+STUDIO81 SOAK minute=20 ms=1200010 frames=6099 free=6376 largest=6376 frag=0 ok=1 errors=1 hz=400000
+STUDIO81 WATER id=0 peak=2852 size=6144 overflow=0
+STUDIO81 WATER id=1 peak=500 size=2048 overflow=0
+STUDIO81 WATER id=2 peak=420 size=2048 overflow=0
+STUDIO81 WATER id=3 peak=420 size=2048 overflow=0
+STUDIO81 SOAK minute=21 ms=1260010 frames=6404 free=6376 largest=6376 frag=0 ok=1 errors=1 hz=400000
+STUDIO81 WATER id=0 peak=2852 size=6144 overflow=0
+STUDIO81 WATER id=1 peak=500 size=2048 overflow=0
+STUDIO81 WATER id=2 peak=420 size=2048 overflow=0
+STUDIO81 WATER id=3 peak=420 size=2048 overflow=0
+STUDIO81 SOAK minute=22 ms=1320010 frames=6709 free=6376 largest=6376 frag=0 ok=1 errors=1 hz=400000
+STUDIO81 WATER id=0 peak=2852 size=6144 overflow=0
+STUDIO81 WATER id=1 peak=500 size=2048 overflow=0
+STUDIO81 WATER id=2 peak=420 size=2048 overflow=0
+STUDIO81 WATER id=3 peak=420 size=2048 overflow=0
+STUDIO81 SOAK minute=23 ms=1380010 frames=7014 free=6376 largest=6376 frag=0 ok=1 errors=1 hz=400000
+STUDIO81 WATER id=0 peak=2852 size=6144 overflow=0
+STUDIO81 WATER id=1 peak=500 size=2048 overflow=0
+STUDIO81 WATER id=2 peak=420 size=2048 overflow=0
+STUDIO81 WATER id=3 peak=420 size=2048 overflow=0
+STUDIO81 SOAK minute=24 ms=1440010 frames=7319 free=6376 largest=6376 frag=0 ok=1 errors=1 hz=400000
+STUDIO81 WATER id=0 peak=2852 size=6144 overflow=0
+STUDIO81 WATER id=1 peak=500 size=2048 overflow=0
+STUDIO81 WATER id=2 peak=420 size=2048 overflow=0
+STUDIO81 WATER id=3 peak=420 size=2048 overflow=0
+STUDIO81 SOAK minute=25 ms=1500010 frames=7624 free=6376 largest=6376 frag=0 ok=1 errors=1 hz=400000
+STUDIO81 WATER id=0 peak=2852 size=6144 overflow=0
+STUDIO81 WATER id=1 peak=500 size=2048 overflow=0
+STUDIO81 WATER id=2 peak=420 size=2048 overflow=0
+STUDIO81 WATER id=3 peak=420 size=2048 overflow=0
+STUDIO81 SOAK minute=26 ms=1560010 frames=7929 free=6376 largest=6376 frag=0 ok=1 errors=1 hz=400000
+STUDIO81 WATER id=0 peak=2852 size=6144 overflow=0
+STUDIO81 WATER id=1 peak=500 size=2048 overflow=0
+STUDIO81 WATER id=2 peak=420 size=2048 overflow=0
+STUDIO81 WATER id=3 peak=420 size=2048 overflow=0
+STUDIO81 SOAK minute=27 ms=1620010 frames=8234 free=6376 largest=6376 frag=0 ok=1 errors=1 hz=400000
+STUDIO81 WATER id=0 peak=2852 size=6144 overflow=0
+STUDIO81 WATER id=1 peak=500 size=2048 overflow=0
+STUDIO81 WATER id=2 peak=420 size=2048 overflow=0
+STUDIO81 WATER id=3 peak=420 size=2048 overflow=0
+STUDIO81 SOAK minute=28 ms=1680010 frames=8539 free=6376 largest=6376 frag=0 ok=1 errors=1 hz=400000
+STUDIO81 WATER id=0 peak=2852 size=6144 overflow=0
+STUDIO81 WATER id=1 peak=500 size=2048 overflow=0
+STUDIO81 WATER id=2 peak=420 size=2048 overflow=0
+STUDIO81 WATER id=3 peak=420 size=2048 overflow=0
+STUDIO81 SOAK minute=29 ms=1740010 frames=8844 free=6376 largest=6376 frag=0 ok=1 errors=1 hz=400000
+STUDIO81 WATER id=0 peak=2852 size=6144 overflow=0
+STUDIO81 WATER id=1 peak=500 size=2048 overflow=0
+STUDIO81 WATER id=2 peak=420 size=2048 overflow=0
+STUDIO81 WATER id=3 peak=420 size=2048 overflow=0
+STUDIO81 SOAK minute=30 ms=1800010 frames=9149 free=6376 largest=6376 frag=0 ok=1 errors=1 hz=400000
+STUDIO81 WATER id=0 peak=2852 size=6144 overflow=0
+STUDIO81 WATER id=1 peak=500 size=2048 overflow=0
+STUDIO81 WATER id=2 peak=420 size=2048 overflow=0
+STUDIO81 WATER id=3 peak=420 size=2048 overflow=0
+STUDIO81 SUITE complete pass=3

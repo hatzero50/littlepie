@@ -26,7 +26,13 @@ Ubuntu 在仓库根执行 `bash build8.sh`，或在 Windows 执行 `python work/
 
 主机运行 `python -X utf8 work/check8.py`，需要 GCC。测试覆盖桌面导航、计时、计算、控件、实验入口和旧版回归。已包含 scenes.h，固件编译无需生成资源。需要修改美术时，可在 Windows 仓库根目录使用 Pillow 运行 work/art9.py，依赖系统中文字体及 Consolas。
 
-V9 已在 BearPi-HM Nano 上烧录启动，现场确认星光桌面显示正常。串口记录显示 I²C 初始化成功（400 kHz，32 字节分包），按键驱动就绪，LVGL 首帧错误数为 0。完整自动验收结果待补，尚未确认长时间运行稳定性。
+V9 已在 BearPi-HM Nano 上烧录启动，现场确认星光桌面显示正常。串口记录显示 I²C 初始化成功（400 kHz，32 字节分包），按键驱动就绪，LVGL 首帧错误数为 0。
+
+**实板自动验收通过。** 三轮共记录 144 组刷新测量、27 组队列压测。双点场景下全屏刷新平均耗时 30.634 ms/帧，自动策略为 2.267 ms/帧。受控暂停时，固定分批与自适应发送的平均失败率分别为 5.760% 和 0%，平均延迟分别为 14 和 15 ms。
+
+程序主动注入一次写屏故障后，100 ms 内恢复，未重新初始化。随后 30 分钟长测刷新 9,149 帧，31 个采样点均显示 LVGL 空闲 6,376 B、碎片率 0%，无新增写屏错误。该长测仅覆盖验收场景。
+
+查看[三轮统计](results/studio9/README.md)和[验收串口记录](results/studio9/board.log)。在仓库根目录执行 `python -X utf8 work/results81.py results/studio9/board.log` 可复核数据。脚本沿用 Studio 8.1 的输出标题，统计表已按本次固件版本更名。
 
 本次实板固件 `Hi3861_wifiiot_app_allinone.bin` 的 SHA-256 为 `ad8e2d5d0cc08ccdb541cc19195456adb23339ff5fb7892169cbe98e68e786e0`。
 
